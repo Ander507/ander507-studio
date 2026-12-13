@@ -1,22 +1,2 @@
+/* Tailwind only provides the reset here; the site's own styles live in app/site.css. */
 @import "tailwindcss";
-
-@theme {
-  --font-sans: var(--font-oswald), ui-sans-serif, system-ui, sans-serif;
-}
-
-/* TextRoll (components/TextRoll.tsx) */
-.text-roll {
-  position: relative;
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-}
-
-.text-roll-letter {
-  display: inline-block;
-}
-
-.text-roll-under {
-  position: absolute;
-  inset: 0;
-}
