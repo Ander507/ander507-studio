@@ -1,21 +1,23 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { siteDescription } from "@/lib/age";
 import "./globals.css";
 
-const TITLE = "Ander507.dev — Web Apps, Minecraft Mods & Projects";
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
+
+const TITLE = "Ander507.dev — Windows Tools, Web Apps & Minecraft Mods";
 
 // A function, not a constant, so the age in the description is worked out on every (daily) rebuild.
 export function generateMetadata(): Metadata {
   const description = siteDescription();
   return {
-    metadataBase: new URL("https://ander507.dev"),
+    metadataBase: new URL("https://www.ander507.dev"),
     title: { default: TITLE, template: "%s — Ander507.dev" },
     description,
     applicationName: "Ander507.dev",
     alternates: { canonical: "/" },
     openGraph: {
       type: "website",
-      url: "https://ander507.dev/",
+      url: "https://www.ander507.dev/",
       siteName: "Ander507.dev",
       title: TITLE,
       description,

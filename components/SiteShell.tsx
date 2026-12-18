@@ -1,4 +1,5 @@
 import { Newsreader } from "next/font/google";
+import { LayoutGrid, Mail, Moon, Sun, UserRound } from "lucide-react";
 import Link from "next/link";
 import { LightboxHost } from "./Lightbox";
 import NavLink from "./NavLink";
@@ -13,16 +14,6 @@ const serif = Newsreader({
   display: "swap",
 });
 
-function Colophon({ className }: { className: string }) {
-  return (
-    <div className={className}>
-      <p>Fueled by White Monster.</p>
-      <p>© 2026 Ander507.dev</p>
-    </div>
-  );
-}
-
-/** The frame around every page: the rail (a header on small screens), the footer and the screenshot viewer. */
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <div className={`site ${serif.variable}`}>
@@ -30,7 +21,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <div className="shell">
-        <header className="rail">
+        <header className="masthead">
           <Link href="/" className="wordmark">
             Ander507
           </Link>
@@ -42,35 +33,40 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               <li>
                 <NavLink href="/bio">Bio</NavLink>
               </li>
-              <li>
-                <NavLink href="/contact">Contact</NavLink>
-              </li>
             </ul>
           </nav>
           <ThemeToggle
             className="theme-toggle"
             toLight={
               <>
+                <Sun aria-hidden="true" size={20} />
                 <span aria-hidden="true">Lights on</span>
                 <span className="sr-only">light theme</span>
               </>
             }
             toDark={
               <>
+                <Moon aria-hidden="true" size={20} />
                 <span aria-hidden="true">Lights off</span>
                 <span className="sr-only">dark theme</span>
               </>
             }
           />
-          <Colophon className="colophon colophon--rail" />
+          <Link className="contact-link" href="/contact" prefetch={false}>Contact</Link>
         </header>
         <div className="column">
           {children}
           <footer className="foot">
-            <Colophon className="colophon" />
+            <span>© 2026 Ander507.dev</span>
+            <span>Fueled by White Monster.</span>
           </footer>
         </div>
       </div>
+      <nav className="tabs" aria-label="Main">
+        <NavLink href="/"><LayoutGrid aria-hidden="true" />Work</NavLink>
+        <NavLink href="/bio"><UserRound aria-hidden="true" />Bio</NavLink>
+        <NavLink href="/contact"><Mail aria-hidden="true" />Contact</NavLink>
+      </nav>
       <LightboxHost />
     </div>
   );

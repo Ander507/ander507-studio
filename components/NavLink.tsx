@@ -16,8 +16,14 @@ export default function NavLink({
 }) {
   const pathname = usePathname();
   const current = pathname === href.split("#")[0] && !href.includes("#");
+  const project = href === "/" && pathname.startsWith("/projects/");
   return (
-    <Link href={href} className={className} aria-current={current ? "page" : undefined}>
+    <Link
+      href={href}
+      prefetch={href === "/contact" ? false : undefined}
+      className={className}
+      aria-current={current ? "page" : project ? "location" : undefined}
+    >
       {children}
     </Link>
   );

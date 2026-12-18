@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "@Ander507 — Links",
     description: "Links and socials for Ander507: Instagram, GitHub, Twitch, Discord, Ko-fi, and the things I've made.",
-    url: "https://ander507.dev/bio",
+    url: "https://www.ander507.dev/bio",
     type: "profile",
   },
 };

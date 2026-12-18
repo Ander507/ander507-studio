@@ -6,10 +6,10 @@
     <title>NoteForge AI — AI-Powered Study Notes Generator</title>
     <meta name="description" content="Upload lectures, PDFs, or slides and get Obsidian-ready Markdown study notes in seconds. Free AI-powered note generator by Ander507.dev.">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://ander507.dev/noteai">
+    <link rel="canonical" href="https://www.ander507.dev/noteai">
 
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://ander507.dev/noteai">
+    <meta property="og:url" content="https://www.ander507.dev/noteai">
     <meta property="og:title" content="NoteForge AI — AI-Powered Study Notes Generator">
     <meta property="og:description" content="Upload lectures, PDFs, or slides and get Obsidian-ready Markdown study notes in seconds.">
     <meta property="og:site_name" content="Ander507.dev">
@@ -24,11 +24,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked-katex-extension/lib/index.umd.js"></script>
-    <script>
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/analytics/script.js"></script>
     <style>
+        a, a:visited { color: #ff99c8; }
         :root {
             --primary-color: #0a0a0a;
             --secondary-color: #ffffff;
@@ -1062,13 +1059,23 @@ async function callGemini(apiKey, model, prompt, processedFiles) {
         document.body.style.overflow = isFullscreen ? 'hidden' : '';
     }
 
-    // --- Persistence Logic ---e
+    // Keep credentials scoped to this tab, even when the model is remembered.
+    function saveConfig() {
+        if (SHARED_CONFIG.useSharedKey) return;
+        try {
+            sessionStorage.setItem('noteForgeAPIKey', apiKeyInput.value.trim());
+            localStorage.setItem('noteForgeModel', apiModelInput.value.trim());
+            localStorage.setItem('noteForgeProvider', apiProviderSelect.value);
+        } catch {
+            // Settings still work in memory when storage is disabled.
+        }
+    }
     apiKeyInput.addEventListener('change', saveConfig);
     apiModelInput.addEventListener('change', saveConfig);
     apiProviderSelect.addEventListener('change', saveConfig);
 
     // Load saved configuration or use Shared Config
-    window.addEventListener('load', () => {
+    document.addEventListener('DOMContentLoaded', () => {
         if (SHARED_CONFIG.useSharedKey && SHARED_CONFIG.apiKey) {
             // Shared Mode: Hide config and use embedded credentials
             document.querySelector('.api-config').style.display = 'none';
@@ -1076,34 +1083,18 @@ async function callGemini(apiKey, model, prompt, processedFiles) {
             apiProviderSelect.value = SHARED_CONFIG.provider;
             apiModelInput.value = SHARED_CONFIG.model;
             
-            // Trigger provider change to set internal state (though UI is hidden)
-            apiProviderSelect.dispatchEvent(new Event('change'));
-            
-            // Override the help text reset that happens on change
-            if (SHARED_CONFIG.provider === 'mistral') {
-                 // Keep the key we just set
-                 apiKeyInput.value = SHARED_CONFIG.apiKey;
-            }
-            
             console.log("NoteForge AI is running in Shared Mode.");
             return;
         }
 
-        const savedApiKey = localStorage.getItem('noteForgeAPIKey');
-        const savedModel = localStorage.getItem('noteForgeModel');
-        const savedProvider = localStorage.getItem('noteForgeProvider');
-
-        if (savedApiKey) apiKeyInput.value = savedApiKey;
-        if (savedModel && savedModel !== 'gemini-1.5-flash') {
-            apiModelInput.value = savedModel;
-        } else {
-            // Reset to default if it was the incorrect version or missing
-            apiModelInput.value = 'gemini-flash-lite-latest'; 
-        }
-        if (savedProvider) {
-            apiProviderSelect.value = savedProvider;
-            // Trigger change event to update help text
-            apiProviderSelect.dispatchEvent(new Event('change'));
+        try {
+            apiKeyInput.value = sessionStorage.getItem('noteForgeAPIKey') || '';
+            const provider = localStorage.getItem('noteForgeProvider');
+            if (provider === 'gemini') apiProviderSelect.value = provider;
+            const model = localStorage.getItem('noteForgeModel');
+            if (model && model !== 'gemini-1.5-flash') apiModelInput.value = model;
+        } catch {
+            // Use the form defaults.
         }
     });
     </script>

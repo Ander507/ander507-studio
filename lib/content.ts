@@ -31,7 +31,7 @@ export const IMG: Record<string, ImageMeta> = {
   "/projects/aurawatch/screenshot-1.png": { w: 1024, h: 577, fx: "8%", fy: "12%", zoom: 1.7 },
   "/projects/aurawatch/screenshot-2.png": { w: 1024, h: 577, fx: "50%", fy: "6%", zoom: 1.55 },
   "/projects/ztionix-os/cover.png": { w: 1280, h: 720, fx: "50%", fy: "40%" },
-  "/projects/omnitab/screenshot-1.png": { w: 1024, h: 577, fx: "50%", fy: "46%", zoom: 2.6 },
+  "/projects/omnitab/screenshot-1.png": { w: 1024, h: 577, fx: "50%", fy: "50%", zoom: 3.15 },
   "/projects/ztionix/screenshot-1.png": { w: 1024, h: 577, fx: "50%", fy: "22%", zoom: 1.5 },
   "/projects/ztionix/screenshot-2.png": { w: 1024, h: 577, fx: "50%", fy: "20%", zoom: 1.4 },
   "/projects/zlib/screenshot-1.png": { w: 1024, h: 577, fx: "50%", fy: "42%", zoom: 1.9 },
@@ -51,16 +51,6 @@ export const SMALL_IMAGE = 700;
 
 // Newest first; Array.sort is stable so same-year projects keep their lib order.
 export const SORTED: Project[] = [...PROJECTS].sort((a, b) => Number(b.year) - Number(a.year));
-
-export function byYear(list: Project[] = SORTED): { year: string; projects: Project[] }[] {
-  const groups: { year: string; projects: Project[] }[] = [];
-  for (const p of list) {
-    const last = groups[groups.length - 1];
-    if (last && last.year === p.year) last.projects.push(p);
-    else groups.push({ year: p.year, projects: [p] });
-  }
-  return groups;
-}
 
 const KIND: Record<string, string> = {
   portsentinel: "Windows app",

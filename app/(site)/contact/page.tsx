@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
   openGraph: {
     type: "website",
-    url: "https://ander507.dev/contact",
+    url: "https://www.ander507.dev/contact",
     title: "Hire me — Ander507.dev",
     description: DESCRIPTION,
     siteName: "Ander507.dev",

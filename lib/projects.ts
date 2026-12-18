@@ -68,8 +68,7 @@ export const PROJECTS: Project[] = [
     category: "desktop",
     external: true,
     status: "Online",
-    description:
-      "Real-time Windows TCP listener & process sentinel — baseline diffs, signature shields, and tray alerts when something new starts listening.",
+    description: "Get alerts when a new app opens a TCP port on Windows.",
     longDescription:
       "PortSentinel is a lightweight Windows system tray utility for developers and sysadmins who need immediate visibility into local TCP listeners (0.0.0.0, 127.0.0.1, IPv6). It diffs current listening ports against a saved baseline, alerts when a background service, Docker container, or untrusted binary opens an unexpected port, and surfaces process command lines, paths, and digital signature status — all without admin elevation. Optional LAN ARP discovery, pause/resume monitoring, and one-click kill with a protected-process blocklist round out the workflow.",
     tags: [".NET 8", "WPF", "C# 12"],
@@ -123,8 +122,7 @@ export const PROJECTS: Project[] = [
     category: "web",
     external: true,
     status: "Online",
-    description:
-      "A collection of experimental projects, secure communications, and digital utilities featuring the Sakovajo Protocol brainrot translator.",
+    description: "Try web experiments, including a brainrot translator.",
     longDescription:
       "Ztionix is my experimental playground for web utilities and side projects. It bundles secure communication tools, digital experiments, and the Sakovajo Protocol — a chaotic brainrot translator that turns normal text into unhinged internet speak. Built as a living lab where ideas ship fast and break often (on purpose).",
     tags: ["Next.js", "React", "Vercel"],
@@ -150,8 +148,7 @@ export const PROJECTS: Project[] = [
     category: "web",
     external: true,
     status: "Online",
-    description:
-      "The smart link generator. A highly secure platform to drag files, paste text, or shorten URLs instantly with burn-after-read capabilities.",
+    description: "Share files, text and short links that expire after one read.",
     longDescription:
       "zlib.lol is a zero-knowledge file and link sharing platform. Drag in files, paste text, or shorten URLs — everything is encrypted client-side before it ever hits the server. Links can be set to burn after reading, expire on a timer, or stay up until you delete them. No accounts, no tracking, just fast and private sharing.",
     tags: ["Next.js", "Zero-knowledge"],
@@ -178,8 +175,7 @@ export const PROJECTS: Project[] = [
     category: "web",
     status: "Active",
     statusColor: "#3b82f6",
-    description:
-      "AI-Powered Study Notes generator. Upload lectures, PDFs, slides, or notes and get perfect Obsidian-ready Markdown in seconds.",
+    description: "Turn lecture slides and PDFs into Markdown study notes.",
     longDescription:
       "NoteForge AI turns messy lecture material into clean, structured study notes. Upload PDFs, slides, images, or raw text and let Gemini process it into Obsidian-ready Markdown with headings, bullet points, and LaTeX math. Built for students who want to spend time learning, not formatting.",
     tags: ["JavaScript", "Gemini API"],
@@ -204,8 +200,7 @@ export const PROJECTS: Project[] = [
     category: "minecraft",
     external: true,
     status: "Online",
-    description:
-      "A Minecraft mod made to debug and log packets sent and received by the client. It hosts a local website via Java WebSockets to inspect the data.",
+    description: "Inspect Minecraft network packets in your browser.",
     longDescription:
       "PacketSpy is a developer-focused Minecraft mod for inspecting network traffic between the client and server. It logs every packet sent and received, then serves a local web dashboard over Java WebSockets so you can browse, filter, and debug protocol data in real time. Essential for modders and server developers who need to see what's actually happening on the wire.",
     tags: ["Minecraft Mod", "Java", "WebSockets"],
@@ -233,8 +228,7 @@ export const PROJECTS: Project[] = [
     category: "minecraft",
     external: true,
     status: "Online",
-    description:
-      "The purr-fectly fun and techy Minecraft modpack! The ultimate mix of silly fun and cool tech stuff, perfect for you and your friends to play together.",
+    description: "Build machines with friends in a Minecraft modpack.",
     longDescription:
       "CatzyCraft is a curated Minecraft modpack that balances goofy fun with serious tech progression. Think silly cat-themed chaos meets Create, storage systems, and quality-of-life mods — tuned for multiplayer sessions with friends. Easy to set up, hard to put down.",
     tags: ["Minecraft Modpack", "Multiplayer", "Tech"],
@@ -262,8 +256,7 @@ export const PROJECTS: Project[] = [
     category: "stardance",
     external: true,
     status: "Online",
-    description:
-      "Lightning-fast clipboard vault + screen snipper — SQLite history, region capture, and canvas annotation in a native Windows tray app.",
+    description: "Save clipboard history and annotate screenshots on Windows.",
     longDescription:
       "SnipClip is a native desktop utility built for Stardance / Hack Club with Tauri, Rust, and React. It pairs a local SQLite-backed clipboard history vault with a custom screen-snipping tool: translucent region overlay, pen/arrow/highlight/callout tools, true HTML5 canvas pixel blur (no CSS backdrop-filter glitches), mouse-wheel zoom, and middle-click pan. Close hides to the tray; Ctrl+Shift+V toggles the vault and Ctrl+Shift+S starts a snip. Optional launch-at-startup and auto-clear for unpinned history.",
     tags: ["Tauri", "Rust", "React"],
@@ -299,8 +292,7 @@ export const PROJECTS: Project[] = [
     category: "stardance",
     external: true,
     status: "Online",
-    description:
-      "A vibe finder for movies, TV, anime, and songs — tell it what you’re in the mood for, get titles that actually fit.",
+    description: "Find films, shows and music that match your mood.",
     longDescription:
       "AuraWatch is a recommendation concierge built for Stardance / Hack Club. Pick a format, multi-select genres, describe a vibe, or search “similar to…” titles — then get a handful of picks with posters and where-to-watch providers. Dual UI themes (dark minimal or light desktop board), region-aware streaming logos via TMDB, and song listen links via iTunes. Falls back to a curated local catalog when APIs flake.",
     tags: ["SvelteKit", "Gemini", "TMDB"],
@@ -330,8 +322,7 @@ export const PROJECTS: Project[] = [
     category: "stardance",
     external: true,
     status: "Online",
-    description:
-      "A fake desktop in the browser — boot screen, draggable windows, a real filesystem, and a bunch of small apps.",
+    description: "Explore a virtual desktop in a browser tab.",
     longDescription:
       "ZtionixOS is a browser OS built for Stardance / Hack Club: boot into a login screen, then a full desktop with a top bar, dock, and window manager. Apps return plain DOM nodes — no React. There’s a real virtual filesystem in IndexedDB under /home/user, drag-to-import files, dock pin customization, and apps for Files, Terminal, Editor, Browser, Paint, music/video, Writer/Calc/Impress, Snake, Doom, Photo Booth, and more.",
     tags: ["Vite", "TypeScript", "IndexedDB"],
@@ -360,8 +351,7 @@ export const PROJECTS: Project[] = [
     category: "stardance",
     external: true,
     status: "Online",
-    description:
-      "Your new tab, but useful — one bar for search, links, and Gemini.",
+    description: "Search the web, open shortcuts and ask Gemini from a new tab.",
     longDescription:
       "OmniTab replaces the empty new-tab page with an Omni-Bar that searches, opens URLs, or talks to Gemini via slash commands. Speed dial with drag-reorder and bookmark import, a scratchpad for messy code/errors, and optional widgets for clock, weather, focus, BBC news, and quote of the day. No login — everything sticks in localStorage. Shared Gemini keys stay on the server behind /api/gemini with free-tier rotation.",
     tags: ["Vite", "React", "Gemini"],

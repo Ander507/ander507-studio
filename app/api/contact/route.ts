@@ -3,10 +3,33 @@ import { NextResponse } from "next/server";
 /** Discord user pinged above each new contact message. */
 const NOTIFY_USER_ID = "1118073170499473431";
 
-const EMAIL_PATTERN =/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function text(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
+}
+
+// Best-effort burst protection within one warm server instance.
+const windowMs = 60_000;
+const attempts = new Map<string, { count: number; until: number }>();
+
+function retryAfter(request: Request) {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+  const now = Date.now();
+  // Fixed windows expire in insertion order.
+  for (const [key, entry] of attempts) {
+    if (entry.until > now) break;
+    attempts.delete(key);
+  }
+  const entry = attempts.get(ip);
+  if (entry) {
+    if (entry.count >= 3) return Math.ceil((entry.until - now) / 1000);
+    entry.count++;
+  } else {
+    if (attempts.size >= 10000) return 60;
+    attempts.set(ip, { count: 1, until: now + windowMs });
+  }
+  return 0;
 }
 
 // Forwards contact form submissions to a Discord channel via webhook.
@@ -42,29 +65,38 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Contact form is not configured yet." }, { status: 500 });
   }
 
+  const wait = retryAfter(request);
+  if (wait) {
+    return NextResponse.json(
+      { error: "Too many messages. Please try again in a minute." },
+      { status: 429, headers: { "Retry-After": String(wait) } },
+    );
+  }
+
   try {
+    const attach = message.length > 1900;
+    const payload = JSON.stringify({
+      content: "<@" + NOTIFY_USER_ID + ">",
+      allowed_mentions: { parse: [], users: [NOTIFY_USER_ID] },
+      embeds: [{
+        title: subject ? "Contact: " + subject.slice(0, 200) : "New contact message",
+        color: 0xec4899,
+        description: attach ? "See attached message.txt" : message,
+        fields: [
+          { name: "Name", value: name.slice(0, 256), inline: true },
+          { name: "Email", value: email.slice(0, 256), inline: true },
+        ],
+        timestamp: new Date().toISOString(),
+        footer: { text: "ander507.dev contact form" },
+      }],
+    });
+    const data = new FormData();
+    data.set("payload_json", payload);
+    if (attach) data.set("files[0]", new Blob([message], { type: "text/plain" }), "message.txt");
+
     const response = await fetch(webhookUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        content: `<@${NOTIFY_USER_ID}>`,
-        // Only ping this user, never @everyone/roles, whatever ends up in the message.
-        allowed_mentions: { parse: [], users: [NOTIFY_USER_ID] },
-        embeds: [
-          {
-            title: subject ? `Contact: ${subject.slice(0, 200)}` : "New contact message",
-            color: 0xec4899,
-            fields: [
-              { name: "Name", value: name.slice(0, 256), inline: true },
-              { name: "Email", value: email.slice(0, 256), inline: true },
-              { name: "Message", value: message.slice(0, 1024) },
-            ],
-            description: message.length > 1024 ? message.slice(1024, 4000) : undefined,
-            timestamp: new Date().toISOString(),
-            footer: { text: "ander507.dev contact form" },
-          },
-        ],
-      }),
+      ...(attach ? { body: data } : { body: payload, headers: { "Content-Type": "application/json" } }),
     });
 
     if (!response.ok) {

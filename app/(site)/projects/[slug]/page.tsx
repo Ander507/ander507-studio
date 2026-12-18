@@ -38,10 +38,16 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: p.title,
     description: p.description,
     alternates: { canonical: `/projects/${p.slug}` },
+    twitter: {
+      card: "summary_large_image",
+      title: p.title + " — Ander507.dev",
+      description: p.description,
+      ...(p.coverImage ? { images: [p.coverImage] } : {}),
+    },
     openGraph: {
       title: `${p.title} — Ander507.dev`,
       description: p.description,
-      url: `https://ander507.dev/projects/${p.slug}`,
+      url: `https://www.ander507.dev/projects/${p.slug}`,
       type: "website",
       ...(p.coverImage ? { images: [{ url: p.coverImage, alt: `${p.title} cover` }] } : {}),
     },

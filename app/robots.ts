@@ -8,8 +8,8 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://ander507.dev/sitemap.xml",
-    host: "https://ander507.dev",
+    sitemap: "https://www.ander507.dev/sitemap.xml",
+    host: "https://www.ander507.dev",
   };
 }
 

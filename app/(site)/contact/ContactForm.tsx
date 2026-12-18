@@ -97,16 +97,16 @@ export default function ContactForm() {
 
       <div className="field">
         <label htmlFor="message">Message</label>
+        <p id="message-help" className="message-help">Include key features, a deadline, and any links or budget you’d like to share.</p>
         <textarea
+          aria-describedby="message-help"
           ref={message}
           id="message"
           name="message"
           required
           maxLength={5000}
           rows={8}
-          placeholder={
-            "A few bullets is perfect:\n- What are you building?\n- Must-haves (features/pages)\n- Deadline (if any)\n- Budget range (optional)\n- Links (examples, docs, repo, current site)"
-          }
+          placeholder="What are you building?"
         />
       </div>
 

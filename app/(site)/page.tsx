@@ -2,101 +2,61 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd, homeLd } from "@/components/JsonLd";
 import { age } from "@/lib/age";
+import Featured from "@/components/Featured";
+import { ImageIcon } from "lucide-react";
 import Shot from "@/components/Shot";
-import { DISCORD_HREF, SORTED, byYear, contextOf, kindOf, thumbOf } from "@/lib/content";
+import { SORTED, SOCIALS, thumbOf, type Project } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: { absolute: "Ander507.dev — Web Apps, Minecraft Mods & Projects" },
+  title: { absolute: "Ander507.dev — Windows Tools, Web Apps & Minecraft Mods" },
   alternates: { canonical: "/" },
 };
 
-/** A project name inside the letter. On a wide screen with a mouse, hovering or focusing it shows a glimpse of the project. */
-function P({ slug }: { slug: string }) {
-  const p = SORTED.find((x) => x.slug === slug)!;
-  const thumb = thumbOf(p);
-  return (
-    <Link href={`/projects/${p.slug}`} className="name-link">
-      {p.title}
-      {thumb && (
-        <span className="peek" aria-hidden="true">
-          <Shot src={thumb.src} alt="" sizes="260px" />
-        </span>
-      )}
-    </Link>
-  );
+const featuredSlugs = ["portsentinel", "snipclip", "ztionix-os"];
+const featured = featuredSlugs.map((slug) => SORTED.find((p) => p.slug === slug)!);
+const archive = SORTED.filter((p) => !featuredSlugs.includes(p.slug));
+
+function projectRows(projects: Project[], large = false) {
+  return projects.map((p) => {
+    const thumb = thumbOf(p);
+    // OmniTab's thumbnail crops a small dialog out of a wide screenshot.
+    const sizes = p.slug === "omnitab" ? "(max-width: 759px) 360px, 960px"
+      : large ? "(max-width: 639px) 82vw, 300px" : "(max-width: 759px) 72px, 300px";
+    return (
+      <li key={p.slug}>
+        <Link className="entry" href={`/projects/${p.slug}`}>
+          <span className="entry-year">{p.year}</span>
+          <h3>{p.title}</h3>
+          <span className="entry-desc">{p.description}</span>
+          {thumb && (
+            <span className="entry-thumb">
+              <Shot src={thumb.src} alt="" sizes={sizes} />
+            </span>
+          )}
+          {thumb && <ImageIcon className="preview-icon" size={16} aria-hidden="true" />}
+        </Link>
+      </li>
+    );
+  });
 }
 
 export default function Home() {
   return (
-    <main id="main" className="page">
-      <JsonLd data={homeLd()} />
-
-      <section className="letter" aria-labelledby="hello">
-        <h1 id="hello" className="hello">
-          Hi, I&rsquo;m Anders.
-        </h1>
-        <p>
-          I&rsquo;m {age()}, I go to HTX, and I build software in my free time: Windows utilities, web apps, Minecraft
-          mods, and the odd experiment.
-        </p>
-        <p>
-          Lately that&rsquo;s been <P slug="portsentinel" />, which tells you when something new starts listening on
-          a port; <P slug="snipclip" />, a clipboard history and screen snipper; and <P slug="ztionix-os" />, a fake
-          desktop that runs in a browser tab. Before that, <P slug="zlib" />, <P slug="packetspy" /> and a Minecraft
-          modpack called <P slug="catzycraft" />.
-        </p>
-        <p>
-          Everything is below, newest first, mostly built with a White Monster nearby. If you want to say hi,{" "}
-          <Link className="inline-link" href="/contact">
-            write to me
-          </Link>{" "}
-          or find me on{" "}
-          <a className="inline-link" href={DISCORD_HREF} target="_blank" rel="me noopener">
-            Discord
-          </a>
-          .
-        </p>
-        <p className="sign">— Anders, Ander507 most places online</p>
-      </section>
-
-      <section id="work" className="work" aria-labelledby="work-title">
-        <h2 id="work-title" className="work-title">
-          Everything, newest first
-        </h2>
-        {byYear().map((g) => (
-          <section key={g.year} className="year" aria-labelledby={`y-${g.year}`}>
-            <h3 id={`y-${g.year}`} className="year-num">
-              {g.year}
-            </h3>
-            <ol className="entries">
-              {g.projects.map((p) => {
-                const thumb = thumbOf(p);
-                const context = contextOf(p);
-                return (
-                  <li key={p.slug} className="entry">
-                    <div className="entry-text">
-                      <h4 className="entry-title">
-                        <Link href={`/projects/${p.slug}`} className="stretch-link">
-                          {p.title}
-                        </Link>
-                      </h4>
-                      <p className="entry-kind">
-                        {kindOf(p)}
-                        {context && `, made for ${context}`}
-                      </p>
-                      <p className="entry-desc">{p.description}</p>
-                    </div>
-                    {thumb && (
-                      <div className="entry-thumb">
-                        <Shot src={thumb.src} alt="" sizes="(min-width: 640px) 180px, 96px" />
-                      </div>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-          </section>
-        ))}
+    <main id="main" className="page home">
+      <JsonLd data={homeLd([...featured, ...archive])} />
+      <header className="intro">
+        <h1>Hi, I’m Anders<span>.</span></h1>
+        <p>I’m {age()}, an HTX student building Windows tools, web apps and Minecraft mods.</p>
+        <div className="socials">
+          {SOCIALS.slice(0, 3).map(({ label, href }) => (
+            <a key={href} className="inline-link" href={href} rel="me">{label}</a>
+          ))}
+        </div>
+      </header>
+      <Featured names={featured.map((p) => p.title)}>{projectRows(featured, true)}</Featured>
+      <section className="work">
+        <h2>More projects</h2>
+        <ul>{projectRows(archive)}</ul>
       </section>
     </main>
   );
