@@ -1,16 +1,10 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd, homeLd } from "@/components/JsonLd";
 import { age } from "@/lib/age";
 import Featured from "@/components/Featured";
 import { ImageIcon } from "lucide-react";
 import Shot from "@/components/Shot";
-import { SORTED, SOCIALS, thumbOf, type Project } from "@/lib/content";
-
-export const metadata: Metadata = {
-  title: { absolute: "Ander507.dev — Windows Tools, Web Apps & Minecraft Mods" },
-  alternates: { canonical: "/" },
-};
+import { PROFILE_URLS, SORTED, SOCIALS, thumbOf, type Project } from "@/lib/content";
 
 const featuredSlugs = ["portsentinel", "snipclip", "ztionix-os"];
 const featured = featuredSlugs.map((slug) => SORTED.find((p) => p.slug === slug)!);
@@ -46,10 +40,13 @@ export default function Home() {
       <JsonLd data={homeLd([...featured, ...archive])} />
       <header className="intro">
         <h1>Hi, I’m Anders<span>.</span></h1>
-        <p>I’m {age()}, an HTX student building Windows tools, web apps and Minecraft mods.</p>
+        <p>
+          I go by <Link className="inline-link" href="/bio">Ander507</Link> online.
+          I’m {age()}, a software developer and HTX student building Windows tools, web apps and Minecraft mods.
+        </p>
         <div className="socials">
           {SOCIALS.slice(0, 3).map(({ label, href }) => (
-            <a key={href} className="inline-link" href={href} rel="me">{label}</a>
+            <a key={href} className="inline-link" href={href} rel={PROFILE_URLS.includes(href) ? "me" : undefined}>{label}</a>
           ))}
         </div>
       </header>

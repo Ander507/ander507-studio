@@ -1,42 +1,36 @@
 import type { Metadata, Viewport } from "next";
-import { siteDescription } from "@/lib/age";
+import { DESCRIPTION as description, SITE, TITLE } from "@/lib/profile";
 import "./globals.css";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
-const TITLE = "Ander507.dev — Windows Tools, Web Apps & Minecraft Mods";
-
-// A function, not a constant, so the age in the description is worked out on every (daily) rebuild.
-export function generateMetadata(): Metadata {
-  const description = siteDescription();
-  return {
-    metadataBase: new URL("https://www.ander507.dev"),
-    title: { default: TITLE, template: "%s — Ander507.dev" },
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
+  title: { default: TITLE, template: "%s — Ander507.dev" },
+  description,
+  applicationName: "Ander507.dev",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: SITE + "/",
+    siteName: "Ander507.dev",
+    title: TITLE,
     description,
-    applicationName: "Ander507.dev",
-    alternates: { canonical: "/" },
-    openGraph: {
-      type: "website",
-      url: "https://www.ander507.dev/",
-      siteName: "Ander507.dev",
-      title: TITLE,
-      description,
-      locale: "en_US",
-    },
-    twitter: { card: "summary_large_image", title: TITLE, description },
-    robots: {
+    locale: "en_US",
+  },
+  twitter: { card: "summary_large_image", title: TITLE, description },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
       index: true,
       follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-        "max-video-preview": -1,
-      },
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
     },
-  };
-}
+  },
+};
 
 // Runs before first paint so a saved light/dark choice never flashes the other theme.
 // The key matches THEME_KEY in components/ThemeToggle.tsx.

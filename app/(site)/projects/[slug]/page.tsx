@@ -19,6 +19,7 @@ import {
   type Shot as ShotT,
 } from "@/lib/content";
 import { JsonLd, projectLd } from "@/components/JsonLd";
+import { SITE } from "@/lib/profile";
 import { Zoom } from "@/components/Lightbox";
 import Shot from "@/components/Shot";
 
@@ -34,20 +35,22 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const p = SORTED.find((x) => x.slug === slug);
   if (!p) return { title: "Project not found" };
+  const title = `${p.title} — ${p.subtitle}`;
+  const description = `${p.title} — ${p.subtitle} by Ander507. ${p.description}`;
   return {
-    title: p.title,
-    description: p.description,
+    title,
+    description,
     alternates: { canonical: `/projects/${p.slug}` },
     twitter: {
       card: "summary_large_image",
-      title: p.title + " — Ander507.dev",
-      description: p.description,
+      title,
+      description,
       ...(p.coverImage ? { images: [p.coverImage] } : {}),
     },
     openGraph: {
-      title: `${p.title} — Ander507.dev`,
-      description: p.description,
-      url: `https://www.ander507.dev/projects/${p.slug}`,
+      title,
+      description,
+      url: `${SITE}/projects/${p.slug}`,
       type: "website",
       ...(p.coverImage ? { images: [{ url: p.coverImage, alt: `${p.title} cover` }] } : {}),
     },
@@ -129,6 +132,10 @@ export default async function ProjectPage({ params }: Params) {
 
       <aside className="notes" aria-label="Project details">
         <dl>
+          <div>
+            <dt>Developer</dt>
+            <dd><Link className="inline-link" href="/bio">Anders (Ander507)</Link></dd>
+          </div>
           <div>
             <dt>Year</dt>
             <dd>{p.year}</dd>

@@ -1,22 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { age } from "@/lib/age";
-import { BIO_LINKS as links, SORTED } from "@/lib/content";
+import { JsonLd, bioLd } from "@/components/JsonLd";
+import { PROFILE, SITE } from "@/lib/profile";
+import { BIO_LINKS as links, PROFILE_URLS, SORTED } from "@/lib/content";
+
+const title = "Who is Ander507? Anders, projects and social profiles";
 
 export const metadata: Metadata = {
-  title: { absolute: "@Ander507 — Links" },
-  description: "Links and socials for Ander507: Instagram, GitHub, Twitch, Discord, Ko-fi, and the things I've made.",
+  title: { absolute: title },
+  description: PROFILE,
   alternates: { canonical: "/bio" },
   openGraph: {
-    title: "@Ander507 — Links",
-    description: "Links and socials for Ander507: Instagram, GitHub, Twitch, Discord, Ko-fi, and the things I've made.",
-    url: "https://www.ander507.dev/bio",
+    title,
+    description: PROFILE,
+    url: SITE + "/bio",
     type: "profile",
   },
+  twitter: { card: "summary_large_image", title, description: PROFILE },
 };
 
 function Row({ label, handle, href }: { label: string; handle: string; href: string }) {
   const internal = href.startsWith("/");
+  const profile = PROFILE_URLS.includes(href);
   const inner = (
     <>
       <span className="toc-label">{label}</span>
@@ -31,7 +37,7 @@ function Row({ label, handle, href }: { label: string; handle: string; href: str
           {inner}
         </Link>
       ) : (
-        <a href={href} className="toc-row" target="_blank" rel="me noopener">
+        <a href={href} className="toc-row" target="_blank" rel={profile ? "me noopener" : "noopener"}>
           {inner}
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
@@ -43,10 +49,17 @@ function Row({ label, handle, href }: { label: string; handle: string; href: str
 export default function BioPage() {
   return (
     <main id="main" className="page bio">
+      <JsonLd data={bioLd()} />
       <header className="bio-head">
-        <h1 className="bio-name">Ander507</h1>
+        <h1 className="bio-name">Who is Ander507?</h1>
         <p className="bio-line">
-          Anders, {age()}. I make Windows utilities, web apps and Minecraft mods in my free time.
+          I’m Anders, a software developer and HTX student. I’m {age()} and I go by Ander507 online.
+          This is my <Link className="inline-link" href="/">official portfolio</Link>.
+        </p>
+        <p className="bio-line">
+          I built <Link className="inline-link" href="/projects/snipclip">SnipClip</Link> to save clipboard history on Windows,
+          {" "}<Link className="inline-link" href="/projects/zlib">zlib.lol</Link> to share files that expire after one read,
+          and <Link className="inline-link" href="/projects/packetspy">PacketSpy</Link> to inspect Minecraft network packets in a browser.
         </p>
       </header>
 

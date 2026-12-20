@@ -1,17 +1,21 @@
-import { SORTED, kindOf } from "@/lib/content";
+import { SORTED, repoLink } from "@/lib/content";
+import { SITE as site, PROFILE } from "@/lib/profile";
 
 export const dynamic = "force-static";
 
 export function GET() {
-  const site = "https://www.ander507.dev";
   const lines = [
-    "# Ander507.dev",
+    "# Ander507.dev — Official portfolio of Anders (Ander507)",
     "",
-    "> Anders (Ander507) is an HTX student who builds Windows utilities, web apps and Minecraft mods.",
+    `> ${PROFILE}`,
     "",
     "## Projects",
     "",
-    ...SORTED.map((p) => `- [${p.title}](${site}/projects/${p.slug}) (${kindOf(p)}, ${p.year}): ${p.description}`),
+    ...SORTED.map((p) => {
+      const repo = repoLink(p);
+      const source = repo ? ` [Source code](${repo.href})` : "";
+      return `- [${p.title}](${site}/projects/${p.slug}) — ${p.subtitle} (${p.year}). ${p.description}${source}`;
+    }),
     "",
     "## About and contact",
     "",

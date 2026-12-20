@@ -148,6 +148,9 @@ export const SOCIALS = [
   { label: "Twitch", href: "https://twitch.tv/Ander507" },
 ];
 
+// A Discord server invite isn't a personal profile.
+export const PROFILE_URLS = SOCIALS.filter((s) => s.href !== DISCORD_HREF).map((s) => s.href);
+
 export interface BioLink {
   label: string;
   href: string;

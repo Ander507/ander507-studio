@@ -2,25 +2,22 @@ export type ProjectCategory = "web" | "minecraft" | "stardance" | "desktop";
 
 export const CATEGORY_LABELS: Record<
   ProjectCategory,
-  { short: string; long: string; schemaCategory: string; schemaOS: string }
+  { short: string; long: string; schemaCategory: string; schemaOS?: string }
 > = {
   web: {
     short: "Web App",
     long: "Website & App",
     schemaCategory: "WebApplication",
-    schemaOS: "Web",
   },
   minecraft: {
     short: "Minecraft",
     long: "Minecraft",
     schemaCategory: "GameApplication",
-    schemaOS: "Minecraft",
   },
   stardance: {
     short: "Stardance HackClub",
     long: "Stardance HackClub",
     schemaCategory: "WebApplication",
-    schemaOS: "Web",
   },
   desktop: {
     short: "Desktop",
@@ -44,6 +41,7 @@ export interface ProjectLink {
 export interface Project {
   slug: string;
   title: string;
+  subtitle: string;
   href: string;
   category: ProjectCategory;
   external?: boolean;
@@ -64,6 +62,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "portsentinel",
     title: "PortSentinel",
+    subtitle: "TCP port monitor for Windows",
     href: "https://github.com/Ander507/PortSentinel",
     category: "desktop",
     external: true,
@@ -118,6 +117,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "ztionix",
     title: "Ztionix",
+    subtitle: "Web experiments and brainrot translator",
     href: "https://www.ztionix.tech/",
     category: "web",
     external: true,
@@ -144,6 +144,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "zlib",
     title: "zlib.lol",
+    subtitle: "Encrypted file and link sharing",
     href: "https://www.zlib.lol/",
     category: "web",
     external: true,
@@ -171,6 +172,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "noteai",
     title: "NoteForge AI",
+    subtitle: "PDF to Markdown study notes",
     href: "/noteai",
     category: "web",
     status: "Active",
@@ -196,6 +198,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "packetspy",
     title: "PacketSpy",
+    subtitle: "Minecraft packet inspector",
     href: "https://modrinth.com/mod/packet-spy",
     category: "minecraft",
     external: true,
@@ -224,6 +227,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "catzycraft",
     title: "CatzyCraft",
+    subtitle: "Multiplayer Minecraft tech modpack",
     href: "https://modrinth.com/modpack/catzycraft",
     category: "minecraft",
     external: true,
@@ -252,6 +256,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "snipclip",
     title: "SnipClip",
+    subtitle: "Windows clipboard and screenshot tool",
     href: "https://github.com/Ander507/SnipClip/releases/latest",
     category: "stardance",
     external: true,
@@ -288,6 +293,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "aurawatch",
     title: "AuraWatch",
+    subtitle: "Movie, TV and music recommendations",
     href: "https://www.aurawatch.org/",
     category: "stardance",
     external: true,
@@ -318,6 +324,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "ztionix-os",
     title: "ZtionixOS",
+    subtitle: "Virtual desktop in your browser",
     href: "https://ztionix-os.vercel.app/",
     category: "stardance",
     external: true,
@@ -347,6 +354,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "omnitab",
     title: "OmniTab",
+    subtitle: "New tab dashboard with Gemini",
     href: "https://omni-tab.vercel.app/",
     category: "stardance",
     external: true,
