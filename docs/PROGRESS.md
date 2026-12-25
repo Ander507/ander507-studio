@@ -42,7 +42,7 @@ The user picked **Concept C (Letter)** from the three prototypes. It is now the 
 3. Optional: drop the unused `motion` and `lucide-react` dependencies.
 
 ## Docs platform (branch `docs-platform`, 2026-12-25)
-Built and committed on this branch, not pushed or deployed. Production build passes. `/docs`, `/docs/<project>`, `/docs/<project>/<section>/<page>`.
+Live on ander507.dev since 2026-12-25. `/docs`, `/docs/<project>`, `/docs/<project>/<section>/<page>`.
 
 - Content: `content/docs/<project>/config.json` and `<section>/<page>.md` (front matter `title`, `description`, `order`, optional `since`). Sections must be listed in `config.json`. Images go in `public/docs/<project>/`.
 - Syntax: `[[J]]` for keys, `> [!NOTE]` / `> [!WARNING]` callouts, relative `.md` links work. Raw HTML is dropped.

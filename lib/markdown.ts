@@ -1,4 +1,6 @@
 // Markdown to HTML for the docs. Runs on the server only. Raw HTML in the source is dropped.
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import GithubSlugger from "github-slugger";
 import rehypeStringify from "rehype-stringify";
 import remarkGfm from "remark-gfm";
@@ -81,6 +83,31 @@ function urls(tree: Node, project: string, section: string) {
   });
 }
 
+/** Width and height of a WebP file, from its header. */
+export function webpSize(b: Buffer): { width: number; height: number } {
+  const kind = b.toString("latin1", 0, 4) === "RIFF" ? b.toString("latin1", 12, 16) : "";
+  if (kind === "VP8 ") return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };
+  if (kind === "VP8L") {
+    const bits = b.readUInt32LE(21);
+    return { width: (bits & 0x3fff) + 1, height: ((bits >>> 14) & 0x3fff) + 1 };
+  }
+  if (kind === "VP8X") return { width: b.readUIntLE(24, 3) + 1, height: b.readUIntLE(27, 3) + 1 };
+  throw new Error("Not a WebP file");
+}
+
+/** With its size known, the browser keeps room for a picture before it has loaded and the text does not jump. */
+async function sizes(tree: Node) {
+  const images: Node[] = [];
+  each(tree, (node) => {
+    if (node.tagName === "img" && /^\/docs\/.+\.webp$/.test(node.properties.src)) images.push(node);
+  });
+  await Promise.all(
+    images.map(async ({ properties }) => {
+      Object.assign(properties, webpSize(await readFile(path.join(process.cwd(), "public", properties.src))));
+    }),
+  );
+}
+
 export async function renderMarkdown(source: string, project: string, section: string) {
   const headings: Heading[] = [];
   const chunks: Chunk[] = [{ id: "", heading: "", text: "" }];
@@ -91,7 +118,8 @@ export async function renderMarkdown(source: string, project: string, section: s
     urls(tree, project, section);
   };
 
-  const rehypeDocs = () => (tree: Node) => {
+  const rehypeDocs = () => async (tree: Node) => {
+    await sizes(tree);
     const slugger = new GithubSlugger();
     for (const node of tree.children) {
       const depth = node.type === "element" && /^h[2-4]$/.test(node.tagName) ? Number(node.tagName[1]) : 0;
