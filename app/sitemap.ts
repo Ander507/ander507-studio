@@ -1,9 +1,17 @@
 import type { MetadataRoute } from "next";
+import { getProjects } from "@/lib/docs";
 import { PROJECTS } from "@/lib/projects";
 
 const SITE_URL = "https://www.ander507.dev";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const docs = await getProjects();
+  const docsEntries = ["/docs", ...docs.flatMap((p) => [p.url, ...p.pages.map((d) => d.url)])].map((url) => ({
+    url: `${SITE_URL}${url}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
   const projectEntries = PROJECTS.map((project) => ({
     url: `${SITE_URL}/projects/${project.slug}`,
     changeFrequency: "monthly" as const,
@@ -22,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     },
     ...projectEntries,
+    ...docsEntries,
     {
       url: `${SITE_URL}/contact`,
       changeFrequency: "yearly",

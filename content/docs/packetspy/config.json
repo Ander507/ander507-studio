@@ -1,0 +1,38 @@
+{
+  "name": "PacketSpy",
+  "tagline": "Every packet your Minecraft client sends and receives, live in a web page.",
+  "description": "A client-side Fabric mod that shows the game's network packets in your browser, in singleplayer and on servers.",
+  "repo": "https://github.com/Ander507/PacketSpy",
+  "order": 2,
+  "versions": [
+    "2.5"
+  ],
+  "sections": [
+    {
+      "id": "getting-started",
+      "title": "Getting started"
+    },
+    {
+      "id": "using",
+      "title": "Using PacketSpy"
+    },
+    {
+      "id": "ai-tools",
+      "title": "AI tools"
+    },
+    {
+      "id": "help",
+      "title": "Help"
+    },
+    {
+      "id": "development",
+      "title": "Development"
+    }
+  ],
+  "start": [
+    "getting-started/installation",
+    "using/web-page",
+    "using/settings",
+    "help/troubleshooting"
+  ]
+}

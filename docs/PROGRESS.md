@@ -40,3 +40,12 @@ The user picked **Concept C (Letter)** from the three prototypes. It is now the 
 1. Push `redesign` and open a PR into `main`. Vercel deploys `main`, so merging is the go-live step. Ask before each.
 2. Commit the attribution guard files (with the user's OK).
 3. Optional: drop the unused `motion` and `lucide-react` dependencies.
+
+## Docs platform (branch `docs-platform`, 2026-12-25)
+Built and committed on this branch, not pushed or deployed. Production build passes. `/docs`, `/docs/<project>`, `/docs/<project>/<section>/<page>`.
+
+- Content: `content/docs/<project>/config.json` and `<section>/<page>.md` (front matter `title`, `description`, `order`, optional `since`). Sections must be listed in `config.json`. Images go in `public/docs/<project>/`.
+- Syntax: `[[J]]` for keys, `> [!NOTE]` / `> [!WARNING]` callouts, relative `.md` links work. Raw HTML is dropped.
+- Code: `lib/docs.ts`, `lib/markdown.ts`, `lib/docs-meta.ts`, `components/docs/`, `app/(docs)/`, `app/docs/search-index.json/`.
+- Versions: `versions[0]` in the config is shown. There is no switcher yet.
+- Open: Chalkline has only the introduction; `github.com/Ander507/Chalkline` is not publicly reachable yet; "Edit this page" points at `main`, so it works after merge.

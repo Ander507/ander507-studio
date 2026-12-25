@@ -22,7 +22,7 @@ export default function NavLink({
       href={href}
       prefetch={href === "/contact" ? false : undefined}
       className={className}
-      aria-current={current ? "page" : project ? "location" : undefined}
+      aria-current={current ? "page" : project || pathname.startsWith(`${href}/`) && href !== "/" ? "location" : undefined}
     >
       {children}
     </Link>
