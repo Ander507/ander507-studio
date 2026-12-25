@@ -1,0 +1,44 @@
+{
+  "name": "Chalkline",
+  "tagline": "Mark. Plan. Execute.",
+  "description": "A client-side Fabric and NeoForge mod for marking places in the world and planning what to do there.",
+  "order": 1,
+  "versions": [
+    "1.0"
+  ],
+  "sections": [
+    {
+      "id": "getting-started",
+      "title": "Getting started"
+    },
+    {
+      "id": "features",
+      "title": "Features"
+    },
+    {
+      "id": "configuration",
+      "title": "Configuration"
+    },
+    {
+      "id": "multiplayer",
+      "title": "Multiplayer"
+    },
+    {
+      "id": "technical",
+      "title": "Technical"
+    }
+  ],
+  "status": "Not released yet",
+  "start": [
+    "getting-started/installation",
+    "getting-started/first-marks",
+    "features/waypoints",
+    "configuration/settings"
+  ],
+  "image": {
+    "src": "/docs/chalkline/example.webp",
+    "alt": "A small trap in Minecraft marked with coloured outlines, numbers, labels and a route",
+    "width": 1280,
+    "height": 720
+  }
+}

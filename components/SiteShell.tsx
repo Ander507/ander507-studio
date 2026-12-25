@@ -1,5 +1,5 @@
 import { Newsreader } from "next/font/google";
-import { LayoutGrid, Mail, Moon, Sun, UserRound } from "lucide-react";
+import { BookOpen, LayoutGrid, Mail, Moon, Sun, UserRound } from "lucide-react";
 import Link from "next/link";
 import { LightboxHost } from "./Lightbox";
 import NavLink from "./NavLink";
@@ -33,6 +33,9 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               <li>
                 <NavLink href="/bio">Bio</NavLink>
               </li>
+              <li>
+                <NavLink href="/docs">Docs</NavLink>
+              </li>
             </ul>
           </nav>
           <ThemeToggle
@@ -65,6 +68,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       <nav className="tabs" aria-label="Main">
         <NavLink href="/"><LayoutGrid aria-hidden="true" />Work</NavLink>
         <NavLink href="/bio"><UserRound aria-hidden="true" />Bio</NavLink>
+        <NavLink href="/docs"><BookOpen aria-hidden="true" />Docs</NavLink>
         <NavLink href="/contact"><Mail aria-hidden="true" />Contact</NavLink>
       </nav>
       <LightboxHost />
