@@ -2,6 +2,7 @@
   "name": "Chalkline",
   "tagline": "Mark. Plan. Execute.",
   "description": "A client-side Fabric and NeoForge mod for marking places in the world and planning what to do there.",
+  "repo": "https://github.com/Ander507/Chalkline",
   "order": 1,
   "versions": [
     "1.0"
@@ -28,7 +29,7 @@
       "title": "Technical"
     }
   ],
-  "status": "Not released yet",
+  "status": "Test version",
   "start": [
     "getting-started/installation",
     "getting-started/first-marks",
