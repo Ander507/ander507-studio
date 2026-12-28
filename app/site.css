@@ -187,14 +187,14 @@ dialog.lb::backdrop { background: transparent; }
 .mark { color: light-dark(#1a1a19, #faecd7); flex: none; }
 .masthead ul { display: flex; }
 .masthead nav a { position: relative; display: grid; place-items: center; min-height: 44px; padding-inline: 13px; color: var(--text-2); }
-.masthead nav svg { display: none; }
+.masthead nav svg, .docs-tab { display: none; }
 .masthead a:hover, .theme-toggle:hover { color: var(--accent); }
 .masthead nav a[aria-current] { color: var(--text); }
 .masthead nav a[aria-current]::after { content: ""; position: absolute; inset: auto 13px 8px; height: 2px; background: var(--accent); }
 .theme-toggle { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--text-2); }
 
 /* The sheet. Its edge catches the light at the top and fades out. */
-.pane {
+.pane, .doc-pane {
   position: relative;
   width: min(1200px, 100% - 40px); margin: 28px auto 40px; padding: 0 var(--pad);
   border-radius: 28px;
@@ -203,7 +203,7 @@ dialog.lb::backdrop { background: transparent; }
   backdrop-filter: blur(20px) saturate(1.4);
   box-shadow: 0 30px 70px -45px var(--lift);
 }
-.pane::before {
+.pane::before, .doc-pane::before {
   content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none;
   background: linear-gradient(160deg, var(--edge), var(--rim) 30%, light-dark(rgb(0 0 0 / .07), rgb(255 255 255 / .06)));
   -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -363,14 +363,18 @@ dialog.lb::backdrop { background: transparent; }
     box-shadow: 0 10px 30px rgb(0 0 0 / .28);
   }
   .masthead ul { display: grid; grid-template-columns: repeat(4, 1fr); }
-  .masthead nav a { gap: 2px; min-height: 52px; padding: 6px 0 5px; align-content: center; border-radius: 19px; font-size: 12px; line-height: 1.2; }
+  .masthead nav :is(a, .docs-tab) { gap: 2px; min-height: 52px; padding: 6px 0 5px; align-content: center; border-radius: 19px; font-size: 12px; line-height: 1.2; }
   .masthead nav svg { display: block; }
-  .masthead nav a[aria-current] { background: var(--hover); }
-  .masthead nav a[aria-current] svg { color: var(--accent); }
+  .masthead nav :is(a[aria-current], .docs-tab) { background: var(--hover); }
+  .masthead nav :is(a[aria-current] svg, .docs-tab > svg) { color: var(--accent); }
+  .masthead li:has(.docs-tab) > a { display: none; }
+  .masthead .docs-tab { display: grid; place-items: center; width: 100%; border: 0; color: var(--text); }
+  .docs-tab span { display: flex; align-items: center; gap: 2px; }
   .masthead nav a[aria-current]::after { content: none; }
 
-  .pane { width: auto; margin: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .pane::before { content: none; }
+  .pane, .doc-pane { width: auto; margin: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .pane { padding-inline: var(--pad); }
+  .pane::before, .doc-pane::before { content: none; }
   .pane section, .pager { margin-top: 56px; }
   .hero:not(.hero--page) + section { margin-top: 44px; }
   .foot { margin-top: 56px; padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
@@ -419,8 +423,8 @@ dialog.lb::backdrop { background: transparent; }
 @media (hover: none) {
   .card:hover .shot-natural { transform: none; }
   .card:hover h3, .row:hover :is(h2, h3, .row-label) { color: inherit; }
-  .card .mat, .button, .send, .masthead nav a { transition: scale .15s, opacity .15s; }
-  .card:active .mat, .button:active, .send:active, .masthead nav a:active { scale: .97; }
+  .card .mat, .button, .send, .masthead nav :is(a, button) { transition: scale .15s, opacity .15s; }
+  .card:active .mat, .button:active, .send:active, .masthead nav :is(a, button):active { scale: .97; }
   .row:active { opacity: .6; }
 }
 @media (max-width: 639px) {
@@ -445,11 +449,11 @@ dialog.lb::backdrop { background: transparent; }
 
 /* Without blur, or when the visitor asks for less transparency, the glass turns solid. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .pane, .masthead, .masthead nav { background: var(--solid); }
+  .pane, .doc-pane, .masthead, .masthead nav { background: var(--solid); }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .pane, .masthead, .masthead nav { -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .pane, .masthead, .masthead nav { background: var(--solid); }
+  .pane, .doc-pane, .masthead, .masthead nav { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .pane, .doc-pane, .masthead, .masthead nav { background: var(--solid); }
 }
 @media (forced-colors: active) { .room { display: none; } .pane { border: 1px solid; } }
 

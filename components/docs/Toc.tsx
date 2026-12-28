@@ -13,7 +13,7 @@ export default function Toc({ headings }: { headings: Heading[] }) {
       let current = headings[0]?.id;
       for (const h of headings) {
         const top = document.getElementById(h.id)?.getBoundingClientRect().top;
-        if (top !== undefined && top < 120) current = h.id;
+        if (top !== undefined && top < 160) current = h.id;
       }
       const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       if (atEnd && window.scrollY > 0) current = headings[headings.length - 1]?.id;

@@ -7,10 +7,10 @@ order: 2
 
 ## Download
 
-Get it from [GitHub](https://github.com/Ander507/Chalkline/releases).
+Get it from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/chalkline) or [GitHub](https://github.com/Ander507/Chalkline/releases). The files are the same version.
 
 > [!NOTE]
-> Modrinth and CurseForge are still reviewing Chalkline. Those two pages are not open yet.
+> Modrinth is still reviewing Chalkline. That page is not open yet.
 
 > [!NOTE]
 > This is a test version, 1.0.0-rc.1: the last step before the finished 1.0. It was tested in singleplayer on Windows. Servers and other mods are not tested yet, see [Supported versions](supported-versions.md). Your marks are saved in `config/chalkline`, not in your world.

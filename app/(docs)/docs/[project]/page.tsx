@@ -36,7 +36,7 @@ export default async function ProjectDocs({ params }: Params) {
         <h1>{project.name}</h1>
         <p className="doc-lede">{project.description}</p>
         <p className="doc-start">
-          {project.popular[0] && <Link className="doc-button" href={project.popular[0].url}>{project.popular[0].title}</Link>}
+          {project.popular[0] && <Link className="button" href={project.popular[0].url}>{project.popular[0].title}</Link>}
           {project.popular[1] && <Link href={project.popular[1].url}>{project.popular[1].title}</Link>}
           {project.repo && <a href={project.repo}>Source on GitHub</a>}
         </p>

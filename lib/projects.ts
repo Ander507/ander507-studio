@@ -86,7 +86,7 @@ export const PROJECTS: Project[] = [
       },
       {
         title: "Where to download it",
-        text: "Only on GitHub for now. Modrinth and CurseForge are still reviewing it, so those pages aren't open yet. On Fabric you also need Fabric API.",
+        text: "On CurseForge and GitHub. Modrinth is still reviewing it, so that page isn't open yet. On Fabric you also need Fabric API.",
       },
       {
         title: "Where your marks are saved",
@@ -111,6 +111,7 @@ export const PROJECTS: Project[] = [
     year: "2026",
     links: [
       { label: "Download on GitHub", href: "https://github.com/Ander507/Chalkline/releases", external: true },
+      { label: "View on CurseForge", href: "https://www.curseforge.com/minecraft/mc-mods/chalkline", external: true },
       { label: "GitHub", href: "https://github.com/Ander507/Chalkline", external: true },
       { label: "Read the docs", href: "/docs/chalkline" },
     ],

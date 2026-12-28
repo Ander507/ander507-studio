@@ -46,6 +46,9 @@ Visitor 7, Chalkline docs 8, recruiter 7, mod developer 8, bakery 6, founder 6, 
 ### Phone layout (after the user tried the preview on a phone)
 Up to 740px wide the site has its own layout, at the end of `app/site.css`: no glass sheet, no moving light or page-sized blur, a frosted menu fixed at the bottom, pictures to the screen edges and extra screenshots in a sideways swipe row (`.shots`). The country greeting is confirmed from Denmark on Vercel.
 
+### Documentation in the site's look
+The docs use the site's own bar (`components/Masthead.tsx`), light and glass from `app/site.css`; `app/(docs)/docs.css` only holds the page tree and the text. One orange accent instead of a colour per project. On phones the bottom bar stays, and inside a project its Docs item opens the page list (`components/DocsTab.tsx`, `components/docs/Drawer.tsx`). The page list and search are opened with events from `lib/docs-events.ts`. Chalkline is on CurseForge since 2026-12-28; Modrinth is still in review, so update the installation page and `lib/projects.ts` when it opens.
+
 ## Next steps (ask before each)
 1. The user looks at it locally and says what to change.
 2. Commit (use the `no-claude-attribution` skill first), push, open a PR. Check the greeting on the preview deploy before merging.
