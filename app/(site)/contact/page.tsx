@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { DISCORD_HREF } from "@/lib/content";
 import ContactForm from "./ContactForm";
 
@@ -53,16 +52,6 @@ export default function ContactPage() {
         </a>
         .
       </p>
-
-      {/* Vercel Web Analytics, as on the old static contact page. Only exists on Vercel. */}
-      {process.env.VERCEL && (
-        <>
-          <Script id="va-queue" strategy="afterInteractive">
-            {"window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };"}
-          </Script>
-          <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
-        </>
-      )}
     </main>
   );
 }

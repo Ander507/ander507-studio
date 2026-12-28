@@ -49,3 +49,7 @@ Live on ander507.dev since 2026-12-25. `/docs`, `/docs/<project>`, `/docs/<proje
 - Code: `lib/docs.ts`, `lib/markdown.ts`, `lib/docs-meta.ts`, `components/docs/`, `app/(docs)/`, `app/docs/search-index.json/`.
 - Versions: `versions[0]` in the config is shown. There is no switcher yet.
 - Open: Chalkline has only the introduction; `github.com/Ander507/Chalkline` is not publicly reachable yet; "Edit this page" points at `main`, so it works after merge.
+
+## Vercel Analytics on every page (branch `analytics-all-pages`, 2026-12-28)
+- The script moved from the contact page to `app/layout.tsx`, so docs, projects, bio and the 404 are counted too. `public/noteai/index.html` is static and loads it itself; any new static page in `public/` must do the same.
+- Checked on a production build with `VERCEL=1`: every sitemap URL, `/noteai` and the 404 carry the script. Not deployed yet.
