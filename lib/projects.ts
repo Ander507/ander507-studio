@@ -72,7 +72,7 @@ export const PROJECTS: Project[] = [
     href: "https://github.com/Ander507/Chalkline/releases",
     category: "minecraft",
     external: true,
-    status: "Test version",
+    status: "Beta",
     description: "Mark blocks and plan routes in Minecraft.",
     longDescription:
       "Chalkline is a client-side mod for Fabric and NeoForge that lets you draw on the Minecraft world. It was made for planning traps, and works just as well for builds, farms and parkour. It only shows what you placed yourself, and never looks for players, traps, ores or containers.",
@@ -81,7 +81,7 @@ export const PROJECTS: Project[] = [
     license: "MIT, open source",
     notes: [
       {
-        title: "What test version means",
+        title: "What beta means",
         text: "This is 1.0.0-rc.1, the last step before the finished 1.0. It was tested in singleplayer on Windows, on every Minecraft version listed here. Servers and other mods are not tested yet.",
       },
       {
