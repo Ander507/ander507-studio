@@ -166,7 +166,7 @@ export const BIO_LINKS: BioLink[] = [
   { label: "Discord", handle: "Server invite", href: DISCORD_HREF, group: "socials" },
   { label: "Ko-fi", handle: "ander507", href: "https://ko-fi.com/ander507", group: "socials" },
   { label: "Ander507.dev", handle: "Portfolio", href: "/", group: "work" },
-  { label: "zlib.lol", handle: "Private file & link sharing", href: "https://www.zlib.lol/", group: "work" },
+  { label: "zlib.lol", handle: "File & link sharing", href: "https://www.zlib.lol/", group: "work" },
   { label: "CatzyCraft", handle: "Minecraft modpack", href: "https://modrinth.com/modpack/catzycraft", group: "work" },
   { label: "itch.io", handle: "ander507.itch.io", href: "https://ander507.itch.io/", group: "work" },
 ];

@@ -58,7 +58,7 @@ export default function BioPage() {
         </p>
         <p className="bio-line">
           I built <Link className="inline-link" href="/projects/snipclip">SnipClip</Link> to save clipboard history on Windows,
-          {" "}<Link className="inline-link" href="/projects/zlib">zlib.lol</Link> to share files that expire after one read,
+          {" "}<Link className="inline-link" href="/projects/zlib">zlib.lol</Link> to share files that delete themselves,
           and <Link className="inline-link" href="/projects/packetspy">PacketSpy</Link> to inspect Minecraft network packets in a browser.
         </p>
       </header>
