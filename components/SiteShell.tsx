@@ -1,5 +1,5 @@
 import { Geist } from "next/font/google";
-import { Moon, Sun } from "lucide-react";
+import { BookOpen, LayoutGrid, Mail, Moon, Sun, User } from "lucide-react";
 import Link from "next/link";
 import { LightboxHost } from "./Lightbox";
 import Mark from "./Mark";
@@ -9,7 +9,10 @@ import "@/app/site.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
-/** A frosted bar on top and one sheet of frosted glass under it, with slow window light behind both. */
+/**
+ * A frosted bar on top and one sheet of frosted glass under it, with slow window light behind both.
+ * On phones the sheet goes away and the menu becomes a frosted bar at the bottom (app/site.css).
+ */
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <div className={`site ${sans.variable}`}>
@@ -22,10 +25,10 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
           <Link href="/" className="brand"><Mark />Ander507</Link>
           <nav aria-label="Main">
             <ul>
-              <li><NavLink href="/">Work</NavLink></li>
-              <li><NavLink href="/bio">Bio</NavLink></li>
-              <li><NavLink href="/docs">Docs</NavLink></li>
-              <li><NavLink href="/contact">Contact</NavLink></li>
+              <li><NavLink href="/"><LayoutGrid aria-hidden="true" size={21} />Work</NavLink></li>
+              <li><NavLink href="/bio"><User aria-hidden="true" size={21} />Bio</NavLink></li>
+              <li><NavLink href="/docs"><BookOpen aria-hidden="true" size={21} />Docs</NavLink></li>
+              <li><NavLink href="/contact"><Mail aria-hidden="true" size={21} />Contact</NavLink></li>
             </ul>
           </nav>
           <ThemeToggle

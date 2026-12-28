@@ -209,8 +209,8 @@ export default async function ProjectPage({ params }: Params) {
       {rest.length > 0 && (
         <section aria-labelledby="more-shots">
           <h2 id="more-shots">More screenshots</h2>
-          <p className="side-note">Click a picture to see it bigger.</p>
-          <div className="grid">
+          <p className="side-note">Open a picture to see it bigger.</p>
+          <div className="grid shots">
             {rest.map((s) => (
               <Figure key={s.src} s={s} group={p.slug} mat={matOf(p)} />
             ))}

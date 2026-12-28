@@ -43,6 +43,9 @@ Visitor 7, Chalkline docs 8, recruiter 7, mod developer 8, bakery 6, founder 6, 
 - Needs the user: SnipClip and AuraWatch screenshots, a starting price, a website made for someone else, a CV or skills list.
 - The branch now sits on `origin/main` 7a1d01d (analytics on every page, zlib.lol text corrected).
 
+### Phone layout (after the user tried the preview on a phone)
+Up to 740px wide the site has its own layout, at the end of `app/site.css`: no glass sheet, no moving light or page-sized blur, a frosted menu fixed at the bottom, pictures to the screen edges and extra screenshots in a sideways swipe row (`.shots`). The country greeting is confirmed from Denmark on Vercel.
+
 ## Next steps (ask before each)
 1. The user looks at it locally and says what to change.
 2. Commit (use the `no-claude-attribution` skill first), push, open a PR. Check the greeting on the preview deploy before merging.
