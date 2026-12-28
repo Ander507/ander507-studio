@@ -144,15 +144,15 @@ export const PROJECTS: Project[] = [
   {
     slug: "zlib",
     title: "zlib.lol",
-    subtitle: "Encrypted file and link sharing",
+    subtitle: "File, text and link sharing",
     href: "https://www.zlib.lol/",
     category: "web",
     external: true,
     status: "Online",
-    description: "Share files, text and short links that expire after one read.",
+    description: "Share files, text and short links that delete themselves.",
     longDescription:
-      "zlib.lol is a zero-knowledge file and link sharing platform. Drag in files, paste text, or shorten URLs — everything is encrypted client-side before it ever hits the server. Links can be set to burn after reading, expire on a timer, or stay up until you delete them. No accounts, no tracking, just fast and private sharing.",
-    tags: ["Next.js", "Zero-knowledge"],
+      "Drop in a file, paste some text or shorten a link, and send the short address to someone. You choose when it expires: after 1 hour, 24 hours, 3 days or 7 days. You can also have it deleted after the first read. For files and text you can turn on encryption, which locks them in your browser before they are uploaded. You don't need an account.",
+    tags: ["Next.js", "Supabase"],
     className: "zlib",
     coverImage: "/projects/zlib/cover.png",
     screenshots: [
@@ -161,10 +161,10 @@ export const PROJECTS: Project[] = [
       { src: "/projects/zlib/screenshot-3.png", alt: "Shared snippet view" },
     ],
     features: [
-      "Client-side encryption before upload",
-      "Burn-after-read and timed expiry",
+      "Optional encryption for files and text",
+      "Expires after 1 hour to 7 days, or after the first read",
       "Drag-and-drop file sharing",
-      "URL shortening with privacy controls",
+      "Short links for long URLs",
     ],
     year: "2025",
     links: [{ label: "Open zlib.lol", href: "https://www.zlib.lol/", external: true }],

@@ -7,7 +7,7 @@ You can visit the live site here: **[ander507.dev](https://ander507.dev)**
 ## 🚀 Featured Projects
 
 - **[Ztionix](https://www.ztionix.tech/)**: A collection of experimental projects and digital utilities, featuring the Sakovajo Protocol brainrot translator.
-- **[zlib.lol](https://www.zlib.lol/)**: The smart link generator. A highly secure platform to drag files, paste text, or shorten URLs instantly.
+- **[zlib.lol](https://www.zlib.lol/)**: The smart link generator. Drag in files, paste text, or shorten URLs. Links expire on their own, and encryption is optional.
 - **[NoteForge AI](/noteai)**: An AI-Powered Study Notes generator. Upload lectures, PDFs, or slides and get perfect Obsidian-ready Markdown in seconds.
 - **[PacketSpy](https://modrinth.com/mod/packet-spy)**: A Minecraft mod made to debug and log packets sent/received by the client via Java WebSockets.
 - **[CatzyCraft](https://modrinth.com/modpack/catzycraft)**: A fun and tech-focused multiplayer Minecraft modpack.
