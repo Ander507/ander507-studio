@@ -49,6 +49,11 @@ Up to 740px wide the site has its own layout, at the end of `app/site.css`: no g
 ### Documentation in the site's look
 The docs use the site's own bar (`components/Masthead.tsx`), light and glass from `app/site.css`; `app/(docs)/docs.css` only holds the page tree and the text. One orange accent instead of a colour per project. On phones the bottom bar stays, and inside a project its Docs item opens the page list (`components/DocsTab.tsx`, `components/docs/Drawer.tsx`). The page list and search are opened with events from `lib/docs-events.ts`. Chalkline is on CurseForge since 2026-12-28; Modrinth is still in review, so update the installation page and `lib/projects.ts` when it opens.
 
+### After the third blind review (average 7.0, was 6.9 and 6.7)
+Chalkline first on the home page, docs as wide as the other pages, download link, version and maker on each docs overview, a "capture only while open" note for PacketSpy, honest Ztionix text and sharp new pictures of zlib.lol and Ztionix. SnipClip stays as it is until its V2 is finished; new pictures come from that session.
+
+Download counts (`lib/downloads.ts`): PacketSpy and CatzyCraft from Modrinth, Chalkline from CurseForge through CFWidget, read on the server and refreshed daily. On the project pages, and on the home page for PacketSpy. A source that cannot be read shows nothing. A project can have several sources, shown side by side. CatzyCraft shows Modrinth only: its CurseForge page (project ID 1178206) has no approved files, so nobody can download it there. Add the link and the count once a file is approved.
+
 ## Next steps (ask before each)
 1. The user looks at it locally and says what to change.
 2. Commit (use the `no-claude-attribution` skill first), push, open a PR. Check the greeting on the preview deploy before merging.

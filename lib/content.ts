@@ -40,11 +40,10 @@ export const IMG: Record<string, ImageMeta> = {
   "/projects/aurawatch/screenshot-2.png": { w: 1024, h: 577, fx: "50%", fy: "6%", zoom: 1.55 },
   "/projects/ztionix-os/cover.png": { w: 1280, h: 720, fx: "50%", fy: "40%" },
   "/projects/omnitab/screenshot-1.png": { w: 1024, h: 577, fx: "50%", fy: "50%", zoom: 3.15 },
-  "/projects/ztionix/screenshot-1.png": { w: 1024, h: 577, fx: "50%", fy: "22%", zoom: 1.5 },
-  "/projects/ztionix/screenshot-2.png": { w: 1024, h: 577, fx: "50%", fy: "20%", zoom: 1.4 },
-  "/projects/zlib/screenshot-1.png": { w: 1024, h: 577, fx: "50%", fy: "42%", zoom: 1.9 },
-  "/projects/zlib/screenshot-2.png": { w: 1024, h: 577, fx: "50%", fy: "40%", zoom: 1.7 },
-  "/projects/zlib/screenshot-3.png": { w: 1024, h: 577, fx: "50%", fy: "30%", zoom: 1.5 },
+  "/projects/ztionix/home.webp": { w: 1600, h: 1400 },
+  "/projects/ztionix/translator.webp": { w: 1600, h: 1400 },
+  "/projects/zlib/home.webp": { w: 1600, h: 1400 },
+  "/projects/zlib/link.webp": { w: 1064, h: 732 },
   "/projects/noteai/screenshot-1.png": { w: 830, h: 1024, fx: "50%", fy: "0%", zoom: 1.1 },
   "/projects/packetspy/live.webp": { w: 1920, h: 1080 },
   "/projects/packetspy/types.webp": { w: 1920, h: 1080 },
@@ -99,7 +98,7 @@ export function gallery(p: Project): Shot[] {
 
 const THUMB: Record<string, string> = {
   aurawatch: "/projects/aurawatch/screenshot-2.png",
-  ztionix: "/projects/ztionix/screenshot-1.png",
+  ztionix: "/projects/ztionix/home.webp",
 };
 
 /** The image used for small previews: the most telling screenshot, not always the first. */

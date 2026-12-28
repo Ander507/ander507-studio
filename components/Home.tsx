@@ -4,13 +4,15 @@ import { JsonLd, homeLd } from "@/components/JsonLd";
 import Shot from "@/components/Shot";
 import Socials from "@/components/Socials";
 import { SORTED, cardOf, kindOf, matOf } from "@/lib/content";
+import { downloadsOf } from "@/lib/downloads";
 import { directionOf, isLatin, type Greeting } from "@/lib/greeting";
 
-const selectedSlugs = ["packetspy", "snipclip", "aurawatch", "chalkline"];
+const selectedSlugs = ["chalkline", "packetspy", "snipclip", "aurawatch"];
 const selected = selectedSlugs.map((slug) => SORTED.find((p) => p.slug === slug)!);
 const archive = SORTED.filter((p) => !selectedSlugs.includes(p.slug));
 
-export default function Home({ greeting }: { greeting?: Greeting }) {
+export default async function Home({ greeting }: { greeting?: Greeting }) {
+  const packetspyDownloads = await downloadsOf("packetspy");
   return (
     <main id="main">
       <JsonLd data={homeLd([...selected, ...archive])} />
@@ -40,6 +42,7 @@ export default function Home({ greeting }: { greeting?: Greeting }) {
                   </span>
                   <h3>{p.title}</h3>
                   <span className="desc">{p.description}</span>
+                  {p.slug === "packetspy" && packetspyDownloads && <span className="downloads">{packetspyDownloads}</span>}
                 </Link>
               </li>
             );

@@ -265,6 +265,9 @@ dialog.lb::backdrop { background: transparent; }
 .mat--full { padding: 6%; }
 .mat .shot-natural { margin-inline: auto; }
 
+.downloads { display: block; margin-top: 6px; font-size: 14px; color: var(--text-2); }
+.hero .downloads { margin-top: 12px; }
+
 /* Lists */
 .rows { margin-top: 18px; }
 .rows > * { border-top: 1px solid var(--line); }

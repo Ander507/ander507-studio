@@ -11,7 +11,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--docs-mono", displ
 
 export const revalidate = 86400;
 
-/** The documentation: the site's own bar, light and glass, with a wider sheet that holds the page tree. */
+/** The documentation: the site's own bar, light and glass, with the page tree inside the sheet. */
 export default async function DocsLayout({ children }: { children: React.ReactNode }) {
   const projects = await getProjects();
   return (

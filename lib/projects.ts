@@ -179,21 +179,20 @@ export const PROJECTS: Project[] = [
     category: "web",
     external: true,
     status: "Online",
-    description: "Try web experiments, including a brainrot translator.",
+    description: "Turn normal English into brainrot, and back again.",
     longDescription:
-      "Ztionix is my experimental playground for web utilities and side projects. It bundles secure communication tools, digital experiments, and the Sakovajo Protocol — a chaotic brainrot translator that turns normal text into unhinged internet speak. Built as a living lab where ideas ship fast and break often (on purpose).",
+      "Ztionix is where I put small web experiments. The one there now is the Sakovajo translator: type normal English and it turns it into brainrot, or the other way round. There is also a dictionary with all the words it knows. It is just for fun.",
     tags: ["Next.js", "React", "Vercel"],
     className: "ztionix",
     coverImage: "/projects/ztionix/cover.png",
     screenshots: [
-      { src: "/projects/ztionix/screenshot-1.png", alt: "Ztionix homepage" },
-      { src: "/projects/ztionix/screenshot-2.png", alt: "Sakovajo Protocol translator" },
+      { src: "/projects/ztionix/translator.webp", alt: "The Sakovajo translator" },
+      { src: "/projects/ztionix/home.webp", alt: "The Ztionix home page" },
     ],
     features: [
-      "Sakovajo Protocol brainrot translator",
-      "Secure communication utilities",
-      "Experimental web tools and demos",
-      "Deployed on Vercel with Next.js",
+      "Translates English to Sakovajo, my brainrot dialect",
+      "Works in both directions",
+      "A dictionary with every word it knows",
     ],
     year: "2025",
     links: [{ label: "Visit Ztionix", href: "https://www.ztionix.tech/", external: true }],
@@ -213,9 +212,8 @@ export const PROJECTS: Project[] = [
     className: "zlib",
     coverImage: "/projects/zlib/cover.png",
     screenshots: [
-      { src: "/projects/zlib/screenshot-1.png", alt: "zlib.lol homepage" },
-      { src: "/projects/zlib/screenshot-2.png", alt: "Link generated" },
-      { src: "/projects/zlib/screenshot-3.png", alt: "Shared snippet view" },
+      { src: "/projects/zlib/home.webp", alt: "The zlib.lol home page" },
+      { src: "/projects/zlib/link.webp", alt: "A link that is ready to share" },
     ],
     features: [
       "Optional encryption for files and text",
@@ -266,6 +264,12 @@ export const PROJECTS: Project[] = [
     worksWith: "Minecraft 1.21 to 1.21.11 and 26.1 to 26.3, on Fabric",
     price: "Free",
     license: "MIT, open source",
+    notes: [
+      {
+        title: "Open the page first",
+        text: "Packets are only captured while the web page is open, or while the MCP server for AI tools is on. Open it before the thing you want to see happens, or you will miss it.",
+      },
+    ],
     tags: ["Minecraft Mod", "Java", "WebSockets"],
     className: "packetspy",
     coverImage: "/projects/packetspy/live.webp",

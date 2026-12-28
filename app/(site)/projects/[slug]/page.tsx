@@ -23,6 +23,7 @@ import { JsonLd, projectLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/profile";
 import { Zoom } from "@/components/Lightbox";
 import Shot from "@/components/Shot";
+import { downloadsOf } from "@/lib/downloads";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -89,6 +90,7 @@ export default async function ProjectPage({ params }: Params) {
   const p = SORTED.find((x) => x.slug === slug);
   if (!p) notFound();
 
+  const downloads = await downloadsOf(p.slug);
   const [lead, ...rest] = gallery(p);
   const { prev, next } = neighbors(p.slug);
   const primary = primaryLink(p);
@@ -125,6 +127,7 @@ export default async function ProjectPage({ params }: Params) {
             );
           })}
         </ul>
+        {downloads && <p className="downloads">{downloads}</p>}
       </header>
 
       {lead && <Figure s={lead} group={p.slug} mat={matOf(p)} lead />}
