@@ -3,6 +3,7 @@
 import { Moon, Sun } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Mark from "@/components/Mark";
 import ThemeToggle from "@/components/ThemeToggle";
 import Drawer from "./Drawer";
 import SearchButton from "./SearchButton";
@@ -26,7 +27,7 @@ export default function TopBar({ projects }: { projects: NavProject[] }) {
         <Link className="drawer-site" href="/">Back to ander507.dev</Link>
       </Drawer>
       <p className="brand">
-        <Link href="/">Ander507</Link>
+        <Link href="/" className="brand-home"><Mark width={24} />Ander507</Link>
         <Link href="/docs">Docs</Link>
       </p>
       {tabs}

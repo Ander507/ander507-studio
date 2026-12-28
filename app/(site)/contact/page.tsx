@@ -1,57 +1,53 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { DISCORD_HREF } from "@/lib/content";
 import ContactForm from "./ContactForm";
 
 const DESCRIPTION =
-  "Hire Ander507.dev for websites, web apps, and custom tools. Send a short project brief and get a quick reply.";
+  "Write to Anders (Ander507) about a project, a question or a bug. Paid work is possible, depending on the job and the price.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Hire me — Ander507.dev" },
+  title: { absolute: "Contact — Ander507.dev" },
   description: DESCRIPTION,
   alternates: { canonical: "/contact" },
   openGraph: {
     type: "website",
     url: "https://www.ander507.dev/contact",
-    title: "Hire me — Ander507.dev",
+    title: "Contact — Ander507.dev",
     description: DESCRIPTION,
     siteName: "Ander507.dev",
   },
-  twitter: { card: "summary", title: "Hire me — Ander507.dev", description: DESCRIPTION },
+  twitter: { card: "summary", title: "Contact — Ander507.dev", description: DESCRIPTION },
 };
 
 export default function ContactPage() {
   return (
-    <main id="main" className="page contact">
-      <header className="contact-head">
-        <h1 className="contact-title">Let&rsquo;s work together.</h1>
-        <p className="contact-lede">
-          I build fast, clean websites and small web apps. Send a short brief and I&rsquo;ll reply with next steps.
+    <main id="main" className="contact">
+      <header className="hero hero--page">
+        <h1>Get in touch</h1>
+        <p className="lede">
+          Ask me anything about my projects. I sometimes take on paid work too, depending on the job and the price. Tell me
+          what you need and what your budget is.
+        </p>
+        <p className="side-note">
+          Things I’ve made that you can try: <Link className="inline-link" href="/projects/aurawatch">AuraWatch</Link> and{" "}
+          <Link className="inline-link" href="/projects/zlib">zlib.lol</Link> are web apps,{" "}
+          <Link className="inline-link" href="/projects/packetspy">PacketSpy</Link> and{" "}
+          <Link className="inline-link" href="/projects/chalkline">Chalkline</Link> are Minecraft mods.
+        </p>
+        <p className="side-note">
+          Prefer Discord?{" "}
+          <a className="inline-link" href={DISCORD_HREF} target="_blank" rel="noopener noreferrer">
+            Message me there
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          .
         </p>
       </header>
 
-      <aside className="notes contact-notes" aria-label="What to include">
-        <dl>
-          <div>
-            <dt>What you need</dt>
-            <dd>Pages or features, links, and any examples you like.</dd>
-          </div>
-          <div>
-            <dt>Timeline and budget</dt>
-            <dd>Even a rough range helps me propose the right scope.</dd>
-          </div>
-        </dl>
-      </aside>
-
-      <ContactForm />
-
-      <p className="contact-alt">
-        Prefer Discord?{" "}
-        <a className="inline-link" href={DISCORD_HREF} target="_blank" rel="noopener noreferrer">
-          Message me there
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-        .
-      </p>
+      <div className="body">
+        <ContactForm />
+      </div>
     </main>
   );
 }

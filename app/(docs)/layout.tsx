@@ -1,9 +1,9 @@
-import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Geist, JetBrains_Mono } from "next/font/google";
 import TopBar from "@/components/docs/TopBar";
 import { getProjects } from "@/lib/docs";
 import "./docs.css";
 
-const sans = Hanken_Grotesk({ subsets: ["latin"], variable: "--docs-sans", display: "swap" });
+const sans = Geist({ subsets: ["latin"], variable: "--docs-sans", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--docs-mono", display: "swap" });
 
 export const revalidate = 86400;

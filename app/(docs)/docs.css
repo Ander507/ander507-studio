@@ -2,19 +2,19 @@
 :root { color-scheme: light dark; }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
-:root:has(.docs) { background: light-dark(#fff, #17191d); scroll-padding-top: 84px; }
+:root:has(.docs) { background: light-dark(#edebe6, #000); scroll-padding-top: 84px; }
 
 .docs {
-  --bg: light-dark(#fff, #17191d);
-  --panel: light-dark(#f4f6f8, #1d2025);
-  --hover: light-dark(#e8ecf0, #272b32);
-  --line: light-dark(#dce1e7, #2f343c);
-  --line-strong: light-dark(#b8c1cb, #4b535f);
-  --text: light-dark(#16202b, #eef1f4);
-  --text-2: light-dark(#465361, #b4bcc6);
-  --text-3: light-dark(#5e6b79, #929ca8);
-  --accent: light-dark(#16202b, #eef1f4);
-  --on-accent: light-dark(#fff, #10151a);
+  --bg: light-dark(#edebe6, #000);
+  --panel: light-dark(#e4e1da, #0d0d0d);
+  --hover: light-dark(#dad7cf, #1f1f1f);
+  --line: light-dark(#cbc8c0, #262626);
+  --line-strong: light-dark(#a5a299, #4d4d4d);
+  --text: light-dark(#1a1a19, #f2f2f2);
+  --text-2: light-dark(#4a4844, #b5b5b5);
+  --text-3: light-dark(#57544e, #9a9a9a);
+  --accent: light-dark(#1a1a19, #f2f2f2);
+  --on-accent: light-dark(#fff, #0a0a0a);
   --bar: 60px;
 
   min-height: 100dvh;
@@ -25,8 +25,8 @@
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
-.docs [data-project="chalkline"] { --accent: light-dark(#0b7285, #35d5e8); }
-.docs [data-project="packetspy"] { --accent: light-dark(#be185d, #f472b6); }
+.docs [data-project="chalkline"] { --accent: light-dark(#0a5f70, #35d5e8); }
+.docs [data-project="packetspy"] { --accent: light-dark(#a01450, #f472b6); }
 .docs [data-project] { --tint: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
 
 :where(.docs) a { color: inherit; text-decoration: none; }
@@ -43,10 +43,17 @@
 .topbar {
   position: sticky; top: 0; z-index: 20; height: var(--bar);
   display: flex; align-items: center; gap: 20px; padding: 0 20px;
-  border-bottom: 1px solid var(--line); background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
 }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .topbar { background: var(--bg); } }
+@media (prefers-reduced-transparency: reduce) { .topbar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; white-space: nowrap; }
 .brand a + a { padding-left: 10px; border-left: 1px solid var(--line-strong); line-height: 1.2; font-weight: 500; color: var(--text-2); }
+.brand-home { display: flex; align-items: center; gap: 10px; }
+.mark { color: light-dark(#1a1a19, #faecd7); }
 .brand a:hover { color: var(--text); }
 .project-tabs { display: flex; align-self: stretch; gap: 4px; margin-left: 8px; }
 .topbar > .project-tabs a { display: flex; align-items: center; padding: 0 12px; border-block: 2px solid transparent; color: var(--text-2); font-weight: 500; font-size: 15px; }
@@ -135,8 +142,8 @@
 .copy:hover { background: var(--hover); color: var(--text); }
 
 .callout { --mark: var(--accent); padding: 14px 18px; border-radius: 8px; background: color-mix(in srgb, var(--mark) 10%, var(--bg)); }
-.callout-warning, .callout-caution { --mark: light-dark(#a14a00, #ffb454); }
-.callout-tip { --mark: light-dark(#147a46, #4fd996); }
+.callout-warning, .callout-caution { --mark: light-dark(#854000, #ffb454); }
+.callout-tip { --mark: light-dark(#0f5f36, #4fd996); }
 .callout-title { color: var(--mark); font-weight: 700; font-size: 15px; }
 .callout p + p { margin-top: 2px; }
 .callout ul { margin-top: 6px; }
@@ -187,7 +194,7 @@
 
 /* Dialogs */
 .docs dialog { border: 0; padding: 0; background: none; color: inherit; }
-.docs dialog::backdrop { background: rgb(8 10 13 / .55); }
+.docs dialog::backdrop { background: rgb(0 0 0 / .55); }
 .search-dialog { width: min(660px, calc(100vw - 24px)); max-width: none; margin: 11vh auto auto; }
 .search-panel { overflow: hidden; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg); }
 .search-bar { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 18px; border-bottom: 1px solid var(--line); }
