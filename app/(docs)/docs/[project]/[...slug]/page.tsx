@@ -93,7 +93,7 @@ export default async function DocPageView({ params }: Params) {
         <a href={doc.editUrl}>Edit this page</a>
       </p>
       {(prev || next) && (
-        <nav className="pager" aria-label="Previous and next page">
+        <nav className="doc-pager" aria-label="Previous and next page">
           {prev && (
             <Link href={prev.url} className="pager-prev">
               <span>Previous</span>

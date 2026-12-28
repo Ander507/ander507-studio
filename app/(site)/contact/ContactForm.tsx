@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 
-const PICKS = ["Website / landing page", "Web app / dashboard", "Fix / improve existing site", "Other / question"];
+const PICKS = ["Website or web app", "Minecraft mod", "Bug in a project", "Question"];
 
 type Status = { kind: "idle" | "sending" | "sent" | "error"; text: string };
 
@@ -74,7 +74,7 @@ export default function ContactForm() {
           maxLength={200}
           value={subject}
           onChange={(event) => setSubject(event.target.value)}
-          placeholder="e.g. Website / landing page"
+          placeholder="e.g. Minecraft mod"
         />
         <div className="picks" role="group" aria-labelledby="picks-label">
           <span id="picks-label">Or pick one:</span>
@@ -97,7 +97,7 @@ export default function ContactForm() {
 
       <div className="field">
         <label htmlFor="message">Message</label>
-        <p id="message-help" className="message-help">Include key features, a deadline, and any links or budget you’d like to share.</p>
+        <p id="message-help" className="message-help">For paid work, include what you need, your deadline and your budget.</p>
         <textarea
           aria-describedby="message-help"
           ref={message}
@@ -106,7 +106,7 @@ export default function ContactForm() {
           required
           maxLength={5000}
           rows={8}
-          placeholder="What are you building?"
+          placeholder="What’s on your mind?"
         />
       </div>
 

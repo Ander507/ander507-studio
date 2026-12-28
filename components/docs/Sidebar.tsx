@@ -14,7 +14,7 @@ export default function Sidebar({ project }: { project: NavProject }) {
   const pathname = usePathname();
   const current = (url: string) => (pathname === url ? "page" : undefined);
   return (
-    <nav aria-label={`${project.name} pages`} className="tree" data-project={project.slug}>
+    <nav aria-label={`${project.name} pages`} className="tree">
       <ul>
         <li><Link href={project.url} aria-current={current(project.url)}>Overview</Link></li>
       </ul>

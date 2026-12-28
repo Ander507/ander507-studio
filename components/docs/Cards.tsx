@@ -15,7 +15,7 @@ const ICONS: Record<string, LucideIcon> = {
 
 export default function Cards({ pages }: { pages: DocPage[] }) {
   return (
-    <ul className="cards">
+    <ul className="doc-cards">
       {pages.map((p) => {
         const Icon = ICONS[p.icon ?? ""] ?? CircleHelp;
         return (

@@ -6,8 +6,8 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "Ander507",
     start_url: "/",
     display: "standalone",
-    background_color: "#faf6f4",
-    theme_color: "#be185d",
+    background_color: "#000000",
+    theme_color: "#000000",
     icons: [192, 512].map((size) => ({
       src: "/app-icon/" + size,
       sizes: size + "x" + size,

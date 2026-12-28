@@ -36,11 +36,13 @@ export default async function ProjectDocs({ params }: Params) {
         <h1>{project.name}</h1>
         <p className="doc-lede">{project.description}</p>
         <p className="doc-start">
-          {project.popular[0] && <Link className="doc-button" href={project.popular[0].url}>{project.popular[0].title}</Link>}
+          {project.popular[0] && <Link className="button" href={project.popular[0].url}>{project.popular[0].title}</Link>}
           {project.popular[1] && <Link href={project.popular[1].url}>{project.popular[1].title}</Link>}
+          {project.download && <a href={project.download.href}>{project.download.label}</a>}
           {project.repo && <a href={project.repo}>Source on GitHub</a>}
         </p>
         <p className="doc-version">Version {project.version}{project.status && <span className="doc-tag">{project.status}</span>}</p>
+        <p className="doc-by">Made by <Link href="/bio">Anders (Ander507)</Link>. Questions or ideas? <Link href="/contact">Write to me</Link>.</p>
         {project.image && (
           <Image src={project.image.src} alt={project.image.alt} width={project.image.width} height={project.image.height} sizes="(min-width: 1100px) 860px, 100vw" priority />
         )}

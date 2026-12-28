@@ -13,6 +13,8 @@ interface Config {
   name: string;
   tagline: string;
   description: string;
+  /** the page to download it from, linked on the project's first docs page */
+  download?: { label: string; href: string };
   /** left out until the repository is public */
   repo?: string;
   /** shown beside the version, for something that is not released */

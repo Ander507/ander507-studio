@@ -3,7 +3,7 @@ import Link from "next/link";
 import { age } from "@/lib/age";
 import { JsonLd, bioLd } from "@/components/JsonLd";
 import { PROFILE, SITE } from "@/lib/profile";
-import { BIO_LINKS as links, PROFILE_URLS, SORTED } from "@/lib/content";
+import { BIO_LINKS as links, PROFILE_URLS } from "@/lib/content";
 
 const title = "Who is Ander507? Anders, projects and social profiles";
 
@@ -25,19 +25,18 @@ function Row({ label, handle, href }: { label: string; handle: string; href: str
   const profile = PROFILE_URLS.includes(href);
   const inner = (
     <>
-      <span className="toc-label">{label}</span>
-      <span className="toc-dots" aria-hidden="true" />
-      <span className="toc-handle">{handle}</span>
+      <span className="row-label">{label}</span>
+      <span className="desc">{handle}</span>
     </>
   );
   return (
     <li>
       {internal ? (
-        <Link href={href} className="toc-row">
+        <Link href={href} className="row row--split">
           {inner}
         </Link>
       ) : (
-        <a href={href} className="toc-row" target="_blank" rel={profile ? "me noopener" : "noopener"}>
+        <a href={href} className="row row--split" target="_blank" rel={profile ? "me noopener" : "noopener"}>
           {inner}
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
@@ -46,59 +45,39 @@ function Row({ label, handle, href }: { label: string; handle: string; href: str
   );
 }
 
+function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="split">
+      <h2 id={id}>{title}</h2>
+      <ul className="rows">{children}</ul>
+    </section>
+  );
+}
+
 export default function BioPage() {
   return (
-    <main id="main" className="page bio">
+    <main id="main">
       <JsonLd data={bioLd()} />
-      <header className="bio-head">
-        <h1 className="bio-name">Who is Ander507?</h1>
-        <p className="bio-line">
-          I’m Anders, a software developer and HTX student. I’m {age()} and I go by Ander507 online.
+      <header className="hero hero--page">
+        <h1>Who is Ander507?</h1>
+        <p className="lede">
+          I’m Anders, a software developer in Denmark. I’m {age()}, I go by Ander507 online, and I study at HTX, a
+          Danish high school focused on technology.
           This is my <Link className="inline-link" href="/">official portfolio</Link>.
         </p>
-        <p className="bio-line">
+        <p className="lede">
           I built <Link className="inline-link" href="/projects/snipclip">SnipClip</Link> to save clipboard history on Windows,
           {" "}<Link className="inline-link" href="/projects/zlib">zlib.lol</Link> to share files that delete themselves,
           and <Link className="inline-link" href="/projects/packetspy">PacketSpy</Link> to inspect Minecraft network packets in a browser.
         </p>
       </header>
 
-      <section aria-labelledby="bio-find" className="bio-sec">
-        <h2 id="bio-find" className="bio-h">
-          Find me
-        </h2>
-        <ul className="toc">
-          {links
-            .filter((l) => l.group === "socials")
-            .map((l) => (
-              <Row key={l.label} {...l} />
-            ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="bio-made" className="bio-sec">
-        <h2 id="bio-made" className="bio-h">
-          Things I&rsquo;ve made
-        </h2>
-        <ul className="toc">
-          {links
-            .filter((l) => l.group === "work")
-            .map((l) => (
-              <Row key={l.label} {...l} />
-            ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="bio-lately" className="bio-sec">
-        <h2 id="bio-lately" className="bio-h">
-          Lately
-        </h2>
-        <ul className="toc">
-          {SORTED.slice(0, 3).map((p) => (
-            <Row key={p.slug} label={p.title} handle={p.year} href={`/projects/${p.slug}`} />
-          ))}
-        </ul>
-      </section>
+        <Section id="bio-find" title="Find me">
+          {links.filter((l) => l.group === "socials").map((l) => <Row key={l.label} {...l} />)}
+        </Section>
+        <Section id="bio-made" title="Things I’ve made">
+          {links.filter((l) => l.group === "work").map((l) => <Row key={l.label} {...l} />)}
+        </Section>
     </main>
   );
 }

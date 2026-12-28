@@ -26,13 +26,13 @@ export default function ThemeToggle({ className, toLight, toDark }: Props) {
   function toggle() {
     const root = document.documentElement;
     const next = currentTheme(root) === "light" ? "dark" : "light";
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // storage blocked: the choice lasts for this page only
+    }
     const apply = () => {
       root.dataset.theme = next;
-      try {
-        localStorage.setItem(THEME_KEY, next);
-      } catch {
-        // storage blocked: the choice lasts for this page only
-      }
     };
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduce && "startViewTransition" in document) {

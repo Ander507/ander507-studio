@@ -80,7 +80,7 @@ export default function SearchDialog({ onClose }: { onClose: () => void }) {
   const status = failed
     ? "Search could not load. Close this and try again."
     : !query.trim()
-      ? "Type to search. Arrow keys move, Enter opens."
+      ? "Search every page and heading."
       : !index
         ? "Loading"
         : results.length

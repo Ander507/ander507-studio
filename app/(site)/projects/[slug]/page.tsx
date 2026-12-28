@@ -9,6 +9,7 @@ import {
   gallery,
   iconOf,
   kindOf,
+  matOf,
   meta,
   neighbors,
   otherLinks,
@@ -22,6 +23,7 @@ import { JsonLd, projectLd } from "@/components/JsonLd";
 import { SITE } from "@/lib/profile";
 import { Zoom } from "@/components/Lightbox";
 import Shot from "@/components/Shot";
+import { downloadsOf } from "@/lib/downloads";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -57,27 +59,26 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-function Figure({ s, group, lead }: { s: ShotT; group: string; lead?: boolean }) {
+function Figure({ s, group, lead, mat }: { s: ShotT; group: string; lead?: boolean; mat?: React.CSSProperties }) {
   const m = meta(s.src);
   const small = m.w < SMALL_IMAGE;
   return (
-    <figure className={`fig ${lead ? "fig--lead" : ""} ${small ? "fig--small" : ""}`}>
+    <figure className="fig">
       <Zoom src={s.src} alt={s.alt} w={m.w} h={m.h} group={group} className="zoom">
+        <span className="mat mat--full" style={mat}>
         <Shot
           src={s.src}
           alt={s.alt}
           mode="natural"
-          sizes={lead ? "(min-width: 1024px) 900px, 100vw" : "(min-width: 768px) 420px, 100vw"}
+          sizes={lead ? "(max-width: 899px) 86vw, 900px" : "(max-width: 740px) 86vw, 480px"}
           priority={lead}
         />
+        </span>
       </Zoom>
       <figcaption>
         {s.alt}
         {small && (
-          <span className="fig-note">
-            {" "}
-            — the original is only {m.w} × {m.h}
-          </span>
+          <span> (the original is only {m.w} × {m.h})</span>
         )}
       </figcaption>
     </figure>
@@ -89,6 +90,7 @@ export default async function ProjectPage({ params }: Params) {
   const p = SORTED.find((x) => x.slug === slug);
   if (!p) notFound();
 
+  const downloads = await downloadsOf(p.slug);
   const [lead, ...rest] = gallery(p);
   const { prev, next } = neighbors(p.slug);
   const primary = primaryLink(p);
@@ -99,28 +101,25 @@ export default async function ProjectPage({ params }: Params) {
   const links = [primary, repo, ...extra].filter((l): l is NonNullable<typeof l> => Boolean(l));
 
   return (
-    <main id="main" className="page article">
+    <main id="main">
       <JsonLd data={projectLd(p)} />
-      <p className="back">
-        <Link href="/#work">← All work</Link>
-      </p>
-
-      <header className="proj-head">
-        <p className="proj-kicker">
-          {kindOf(p)}, {p.year}
-          {context && ` — made for ${context}`}
-        </p>
-        <h1 className="proj-title">
+      <header className="hero hero--page">
+        <p className="back"><Link href="/">All work</Link></p>
+        <h1>
           {icon && <Image src={icon} alt="" width={56} height={56} className="proj-icon" />}
           {p.title}
         </h1>
-        <p className="proj-dek">{p.description}</p>
-        <ul className="proj-links" aria-label="Project links">
+        <p className="lede">{p.description}</p>
+        <ul className="links" aria-label="Project links">
           {links.map((l) => {
             const external = l.href.startsWith("http");
             return (
               <li key={l.href + l.label}>
-                <a className="inline-link" href={l.href} {...(external ? { target: "_blank", rel: "noopener" } : {})}>
+                <a
+                  className={l === primary ? "button" : undefined}
+                  href={l.href}
+                  {...(external ? { target: "_blank", rel: "noopener" } : {})}
+                >
                   {l === repo ? "Source on GitHub" : l === primary ? shortLabel(l) : l.label}
                   {external && <span className="sr-only"> (opens in a new tab)</span>}
                 </a>
@@ -128,74 +127,103 @@ export default async function ProjectPage({ params }: Params) {
             );
           })}
         </ul>
+        {downloads && <p className="downloads">{downloads}</p>}
       </header>
 
-      <aside className="notes" aria-label="Project details">
-        <dl>
-          <div>
-            <dt>Developer</dt>
-            <dd><Link className="inline-link" href="/bio">Anders (Ander507)</Link></dd>
-          </div>
-          <div>
-            <dt>Year</dt>
-            <dd>{p.year}</dd>
-          </div>
-          <div>
-            <dt>Status</dt>
-            <dd>{p.status}</dd>
-          </div>
-          <div>
-            <dt>{tagsLabel(p)}</dt>
-            <dd>{p.tags.join(", ")}</dd>
-          </div>
-          {context && (
-            <div>
-              <dt>Made for</dt>
-              <dd>{context}</dd>
+      {lead && <Figure s={lead} group={p.slug} mat={matOf(p)} lead />}
+
+      <div className="article">
+        <div>
+          <p className="prose">{p.longDescription}</p>
+        <section aria-labelledby="what">
+          <h2 id="what">What it does</h2>
+          <ul className="rows features">
+            {p.features.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+        </section>
+        {p.notes && (
+          <section aria-labelledby="notes">
+            <h2 id="notes">Good to know</h2>
+            <div className="notes">
+              {p.notes.map((n) => (
+                <div key={n.title}>
+                  <h3>{n.title}</h3>
+                  <p>{n.text}</p>
+                </div>
+              ))}
             </div>
-          )}
-        </dl>
-      </aside>
+          </section>
+        )}
+        </div>
+        <section aria-labelledby="details">
+          <h2 id="details">Details</h2>
+          <dl className="rows details">
+            <div>
+              <dt>Developer</dt>
+              <dd><Link className="inline-link" href="/bio">Anders (Ander507)</Link></dd>
+            </div>
+            <div>
+              <dt>Type</dt>
+              <dd>{kindOf(p)}</dd>
+            </div>
+            {p.worksWith && (
+              <div>
+                <dt>Works with</dt>
+                <dd>{p.worksWith}</dd>
+              </div>
+            )}
+            {p.price && (
+              <div>
+                <dt>Price</dt>
+                <dd>{p.price}</dd>
+              </div>
+            )}
+            {p.license && (
+              <div>
+                <dt>License</dt>
+                <dd>{p.license}</dd>
+              </div>
+            )}
+            <div>
+              <dt>Year</dt>
+              <dd>{p.year}</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>{p.status}</dd>
+            </div>
+            <div>
+              <dt>{tagsLabel(p)}</dt>
+              <dd>{p.tags.join(", ")}</dd>
+            </div>
+            {context && (
+              <div>
+                <dt>Made for</dt>
+                <dd>{context}</dd>
+              </div>
+            )}
+          </dl>
+        </section>
 
-      {lead && <Figure s={lead} group={p.slug} lead />}
-
-      <div className="prose">
-        <p>{p.longDescription}</p>
       </div>
 
-      <section className="proj-sec" aria-labelledby="what">
-        <h2 id="what" className="proj-h2">
-          What it does
-        </h2>
-        <ul className="features">
-          {p.features.map((f) => (
-            <li key={f}>{f}</li>
-          ))}
-        </ul>
-      </section>
-
       {rest.length > 0 && (
-        <section className="proj-sec" aria-labelledby="more">
-          <h2 id="more" className="proj-h2">
-            More screenshots
-          </h2>
-          <div className="gallery">
+        <section aria-labelledby="more-shots">
+          <h2 id="more-shots">More screenshots</h2>
+          <p className="side-note">Open a picture to see it bigger.</p>
+          <div className="grid shots">
             {rest.map((s) => (
-              <Figure key={s.src} s={s} group={p.slug} />
+              <Figure key={s.src} s={s} group={p.slug} mat={matOf(p)} />
             ))}
           </div>
         </section>
       )}
 
-      <nav className="next-up" aria-label="Other projects">
-        <p className="next-up-label">Next up</p>
-        <Link href={`/projects/${next.slug}`} className="next-up-link">
-          {next.title} <span aria-hidden="true">→</span>
-        </Link>
-        <p className="next-up-kind">{kindOf(next)}</p>
-        <p className="prev">
-          <Link href={`/projects/${prev.slug}`}>← or back to {prev.title}</Link>
-        </p>
+      <nav className="pager" aria-label="Other projects">
+        <Link href={`/projects/${prev.slug}`}><span>Previous</span> {prev.title}</Link>
+        <Link href={`/projects/${next.slug}`}><span>Next</span> {next.title}</Link>
       </nav>
     </main>
   );

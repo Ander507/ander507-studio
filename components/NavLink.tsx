@@ -14,7 +14,8 @@ export default function NavLink({
   className?: string;
   children: ReactNode;
 }) {
-  const pathname = usePathname();
+  // The greeted home pages are built as /hi/<word> but shown at "/" (lib/greeting.ts).
+  const pathname = usePathname().replace(/^\/hi\/.*/, "/");
   const current = pathname === href.split("#")[0] && !href.includes("#");
   const project = href === "/" && pathname.startsWith("/projects/");
   return (

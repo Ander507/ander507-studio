@@ -24,4 +24,4 @@ Chalkline only shows what you placed. It does not look for players, traps, ores 
 It runs in your client only. The server does not need it, and nothing is sent to it. [Fair play](../multiplayer/fair-play.md) has the full list.
 
 > [!NOTE]
-> The current download, 1.0.0-rc.1, is a test version. [Installation](installation.md) has the links.
+> The current download, 1.0.0-rc.1, is a beta. [Installation](installation.md) has the links.

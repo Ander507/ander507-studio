@@ -49,6 +49,12 @@ export interface Project {
   statusColor?: string;
   description: string;
   longDescription: string;
+  /** What it runs on, and its license: shown under Details when set. */
+  worksWith?: string;
+  price?: string;
+  /** Short answers to what people ask before they download. */
+  notes?: { title: string; text: string }[];
+  license?: string;
   tags: string[];
   className: string;
   coverImage?: string;
@@ -59,6 +65,57 @@ export interface Project {
 }
 
 export const PROJECTS: Project[] = [
+  {
+    slug: "chalkline",
+    title: "Chalkline",
+    subtitle: "Minecraft marking and planning mod",
+    href: "https://github.com/Ander507/Chalkline/releases",
+    category: "minecraft",
+    external: true,
+    status: "Beta",
+    description: "Mark blocks and plan routes in Minecraft.",
+    longDescription:
+      "Chalkline is a client-side mod for Fabric and NeoForge that lets you draw on the Minecraft world. It was made for planning traps, and works just as well for builds, farms and parkour. It only shows what you placed yourself, and never looks for players, traps, ores or containers.",
+    worksWith: "Minecraft 1.21 to 1.21.11 and 26.1 to 26.4.1, on Fabric or NeoForge",
+    price: "Free",
+    license: "MIT, open source",
+    notes: [
+      {
+        title: "What beta means",
+        text: "This is 1.0.0-rc.1, the last step before the finished 1.0. It was tested in singleplayer on Windows, on every Minecraft version listed here. Servers and other mods are not tested yet.",
+      },
+      {
+        title: "Where to download it",
+        text: "On CurseForge and GitHub. Modrinth is still reviewing it, so that page isn't open yet. On Fabric you also need Fabric API.",
+      },
+      {
+        title: "Where your marks are saved",
+        text: "In the config/chalkline folder, not in your world. If you remove the mod, your world stays the same.",
+      },
+    ],
+    tags: ["Minecraft Mod", "Fabric", "NeoForge"],
+    className: "chalkline",
+    coverImage: "/docs/chalkline/example.webp",
+    screenshots: [
+      { src: "/docs/chalkline/example.webp", alt: "A small trap in Minecraft marked with coloured outlines, numbers, labels and a route" },
+      { src: "/docs/chalkline/waypoints.webp", alt: "Chalkline waypoints in the world" },
+      { src: "/docs/chalkline/wheel.webp", alt: "The Chalkline wheel for switching styles" },
+    ],
+    features: [
+      "Marks on blocks, faces and points, with symbols, numbers and labels",
+      "Routes from point to point",
+      "Sequences: a plan you step through with a key",
+      "Waypoints with the distance on screen",
+      "Runs in your client only, and sends nothing to the server",
+    ],
+    year: "2026",
+    links: [
+      { label: "Download on GitHub", href: "https://github.com/Ander507/Chalkline/releases", external: true },
+      { label: "View on CurseForge", href: "https://www.curseforge.com/minecraft/mc-mods/chalkline", external: true },
+      { label: "GitHub", href: "https://github.com/Ander507/Chalkline", external: true },
+      { label: "Read the docs", href: "/docs/chalkline" },
+    ],
+  },
   {
     slug: "portsentinel",
     title: "PortSentinel",
@@ -122,21 +179,20 @@ export const PROJECTS: Project[] = [
     category: "web",
     external: true,
     status: "Online",
-    description: "Try web experiments, including a brainrot translator.",
+    description: "Turn normal English into brainrot, and back again.",
     longDescription:
-      "Ztionix is my experimental playground for web utilities and side projects. It bundles secure communication tools, digital experiments, and the Sakovajo Protocol — a chaotic brainrot translator that turns normal text into unhinged internet speak. Built as a living lab where ideas ship fast and break often (on purpose).",
+      "Ztionix is where I put small web experiments. The one there now is the Sakovajo translator: type normal English and it turns it into brainrot, or the other way round. There is also a dictionary with all the words it knows. It is just for fun.",
     tags: ["Next.js", "React", "Vercel"],
     className: "ztionix",
     coverImage: "/projects/ztionix/cover.png",
     screenshots: [
-      { src: "/projects/ztionix/screenshot-1.png", alt: "Ztionix homepage" },
-      { src: "/projects/ztionix/screenshot-2.png", alt: "Sakovajo Protocol translator" },
+      { src: "/projects/ztionix/translator.webp", alt: "The Sakovajo translator" },
+      { src: "/projects/ztionix/home.webp", alt: "The Ztionix home page" },
     ],
     features: [
-      "Sakovajo Protocol brainrot translator",
-      "Secure communication utilities",
-      "Experimental web tools and demos",
-      "Deployed on Vercel with Next.js",
+      "Translates English to Sakovajo, my brainrot dialect",
+      "Works in both directions",
+      "A dictionary with every word it knows",
     ],
     year: "2025",
     links: [{ label: "Visit Ztionix", href: "https://www.ztionix.tech/", external: true }],
@@ -156,9 +212,8 @@ export const PROJECTS: Project[] = [
     className: "zlib",
     coverImage: "/projects/zlib/cover.png",
     screenshots: [
-      { src: "/projects/zlib/screenshot-1.png", alt: "zlib.lol homepage" },
-      { src: "/projects/zlib/screenshot-2.png", alt: "Link generated" },
-      { src: "/projects/zlib/screenshot-3.png", alt: "Shared snippet view" },
+      { src: "/projects/zlib/home.webp", alt: "The zlib.lol home page" },
+      { src: "/projects/zlib/link.webp", alt: "A link that is ready to share" },
     ],
     features: [
       "Optional encryption for files and text",
@@ -202,26 +257,39 @@ export const PROJECTS: Project[] = [
     href: "https://modrinth.com/mod/packet-spy",
     category: "minecraft",
     external: true,
-    status: "Online",
+    status: "Released",
     description: "Inspect Minecraft network packets in your browser.",
     longDescription:
-      "PacketSpy is a developer-focused Minecraft mod for inspecting network traffic between the client and server. It logs every packet sent and received, then serves a local web dashboard over Java WebSockets so you can browse, filter, and debug protocol data in real time. Essential for modders and server developers who need to see what's actually happening on the wire.",
+      "PacketSpy shows every network packet Minecraft sends and receives, live in your browser. Press F12 in the game to open it. You can search, filter by direction or type, and open a packet to see its fields as JSON. I made it for people who write mods or run servers and want to see why something goes wrong. It runs only in your client, and works in singleplayer and on servers.",
+    worksWith: "Minecraft 1.21 to 1.21.11 and 26.1 to 26.3, on Fabric",
+    price: "Free",
+    license: "MIT, open source",
+    notes: [
+      {
+        title: "Open the page first",
+        text: "Packets are only captured while the web page is open, or while the MCP server for AI tools is on. Open it before the thing you want to see happens, or you will miss it.",
+      },
+    ],
     tags: ["Minecraft Mod", "Java", "WebSockets"],
     className: "packetspy",
-    coverImage: "/projects/packetspy/cover.png",
+    coverImage: "/projects/packetspy/live.webp",
     screenshots: [
-      { src: "/projects/packetspy/screenshot-1.png", alt: "PacketSpy terminal dashboard" },
-      { src: "/projects/packetspy/screenshot-2.png", alt: "Packet log with expanded payload" },
+      { src: "/projects/packetspy/live.webp", alt: "PacketSpy showing live packets, with one opened as JSON" },
+      { src: "/projects/packetspy/types.webp", alt: "Packets grouped by type, most common first" },
+      { src: "/projects/packetspy/light.webp", alt: "Player packets in the light theme" },
+      { src: "/projects/packetspy/phone.webp", alt: "PacketSpy on a phone" },
     ],
     features: [
-      "Real-time packet logging on client",
-      "Local web dashboard via WebSockets",
-      "Filter and inspect protocol data",
-      "Built for mod and server debugging",
+      "Live list of packets in and out",
+      "Search, and filters for direction and category",
+      "Packet fields as JSON, with nested data if you turn on Deep inspection",
+      "Mute the noisy packets, export the rest",
     ],
     year: "2025",
     links: [
       { label: "View on Modrinth", href: "https://modrinth.com/mod/packet-spy", external: true },
+      { label: "GitHub", href: "https://github.com/Ander507/PacketSpy", external: true },
+      { label: "Read the docs", href: "/docs/packetspy" },
     ],
   },
   {
@@ -260,25 +328,37 @@ export const PROJECTS: Project[] = [
     href: "https://github.com/Ander507/SnipClip/releases/latest",
     category: "stardance",
     external: true,
-    status: "Online",
+    status: "Released",
     description: "Save clipboard history and annotate screenshots on Windows.",
     longDescription:
-      "SnipClip is a native desktop utility built for Stardance / Hack Club with Tauri, Rust, and React. It pairs a local SQLite-backed clipboard history vault with a custom screen-snipping tool: translucent region overlay, pen/arrow/highlight/callout tools, true HTML5 canvas pixel blur (no CSS backdrop-filter glitches), mouse-wheel zoom, and middle-click pan. Close hides to the tray; Ctrl+Shift+V toggles the vault and Ctrl+Shift+S starts a snip. Optional launch-at-startup and auto-clear for unpinned history.",
+      "SnipClip remembers what you copy on Windows, so you can search for it and paste it again later. It also takes screenshots you can draw on or blur, records your screen, and copies text out of images. Everything stays on your PC: no account, no cloud and no telemetry. You can lock your history with a password, which also encrypts it.",
+    worksWith: "Windows 10 and 11",
+    price: "Free",
+    notes: [
+      {
+        title: "How to install it",
+        text: "Press Download, then pick the .msi file under Assets and open it. If you don't want to install anything, take the portable .zip instead. Windows may show a warning, because the files aren't signed with a paid certificate. Each release has a VirusTotal scan you can check first.",
+      },
+      {
+        title: "Your data and passwords",
+        text: "What you copy is saved in a database on your own PC. SnipClip can skip copies from apps like 1Password, and you can delete the history or have it cleared on a schedule. The history is only encrypted if you turn on the password lock. If you forget that password, nobody can get the history back.",
+      },
+    ],
     tags: ["Tauri", "Rust", "React"],
     className: "snipclip",
     coverImage: "/projects/snipclip/cover.png",
     screenshots: [
-      { src: "/projects/snipclip/screenshot-1.png", alt: "Clipboard vault — Images filter" },
-      { src: "/projects/snipclip/screenshot-2.png", alt: "Region snip selection overlay" },
-      { src: "/projects/snipclip/screenshot-3.png", alt: "Settings — startup, hotkeys, vault cleanup" },
+      { src: "/projects/snipclip/card.webp", alt: "Clipboard history, showing saved screenshots" },
+      { src: "/projects/snipclip/screenshot-3.png", alt: "Settings for startup, shortcuts and clearing the history" },
+      { src: "/projects/snipclip/screenshot-2.png", alt: "Selecting an area of the screen for a screenshot" },
       { src: "/projects/snipclip/icon.png", alt: "SnipClip app icon" },
     ],
     features: [
-      "Clipboard vault for text, links, and images in SQLite",
-      "Region snip with annotation, pixel blur, zoom, and pan",
-      "Re-edit screenshots from the vault lightbox",
-      "Global hotkeys and system-tray background mode",
-      "Auto-clear unpinned history on reboot or schedule",
+      "Searchable history of text, links and images",
+      "Screenshots with arrows, highlights and blur",
+      "Screen recording to MP4 or GIF, with trimming",
+      "Copy text from any image",
+      "Skips copies from apps you choose, such as password managers",
     ],
     year: "2026",
     links: [
@@ -300,20 +380,21 @@ export const PROJECTS: Project[] = [
     status: "Online",
     description: "Find films, shows and music that match your mood.",
     longDescription:
-      "AuraWatch is a recommendation concierge built for Stardance / Hack Club. Pick a format, multi-select genres, describe a vibe, or search “similar to…” titles — then get a handful of picks with posters and where-to-watch providers. Dual UI themes (dark minimal or light desktop board), region-aware streaming logos via TMDB, and song listen links via iTunes. Falls back to a curated local catalog when APIs flake.",
+      "Can't decide what to watch? Choose a format and some genres, or describe your mood, and AuraWatch gives you one main pick with a few alternatives. If you say no, it finds another and doesn't suggest the same one again. It shows where you can watch or listen, too. It's free, and you don't need an account to get picks.",
     tags: ["SvelteKit", "Gemini", "TMDB"],
     className: "aurawatch",
     coverImage: "/projects/aurawatch/cover.png",
     screenshots: [
-      { src: "/projects/aurawatch/screenshot-1.png", alt: "AuraWatch minimal theme" },
-      { src: "/projects/aurawatch/screenshot-2.png", alt: "AuraWatch song recommendations" },
+      { src: "/projects/aurawatch/card.webp", alt: "Song picks based on three artists" },
+      { src: "/projects/aurawatch/screenshot-2.png", alt: "The whole page with song picks" },
+      { src: "/projects/aurawatch/screenshot-1.png", alt: "The form before you ask for picks" },
     ],
     features: [
-      "Movies, series, anime, songs, or all-formats mode",
-      "Vibe prompt and similar-title search with live lookup",
-      "Region-aware streaming provider logos",
-      "Dual themes remembered in localStorage",
-      "Gemini + TMDB pipeline with local catalog fallback",
+      "Films, series, anime, songs, games and books",
+      "Find something similar to a title you like",
+      "Shows which streaming services have it in your country",
+      "Rooms where a group finds something together",
+      "Dark and light themes",
     ],
     year: "2026",
     links: [

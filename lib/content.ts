@@ -1,5 +1,6 @@
 // What the site shows, derived from lib/projects.ts.
 // Nothing here adds project facts: "kind" and "context" restate what each longDescription already says.
+import type { CSSProperties } from "react";
 import { PROJECTS, type Project, type ProjectLink } from "@/lib/projects";
 
 export type { Project, ProjectLink };
@@ -21,6 +22,13 @@ export interface Shot {
 
 // Real pixel sizes (several files are JPEGs with a .png name). Add new screenshots here.
 export const IMG: Record<string, ImageMeta> = {
+  "/projects/packetspy/card.webp": { w: 1200, h: 721 },
+  "/projects/snipclip/card.webp": { w: 1200, h: 721 },
+  "/projects/aurawatch/card.webp": { w: 1200, h: 721 },
+  "/projects/chalkline-card.webp": { w: 1200, h: 721 },
+  "/docs/chalkline/example.webp": { w: 1920, h: 1080 },
+  "/docs/chalkline/waypoints.webp": { w: 1280, h: 720 },
+  "/docs/chalkline/wheel.webp": { w: 1920, h: 1080 },
   "/projects/portsentinel/screenshot-1.png": { w: 1022, h: 658, fx: "0%", fy: "0%" },
   "/projects/portsentinel/screenshot-2.png": { w: 267, h: 116 },
   "/projects/portsentinel/screenshot-3.png": { w: 361, h: 140 },
@@ -32,14 +40,15 @@ export const IMG: Record<string, ImageMeta> = {
   "/projects/aurawatch/screenshot-2.png": { w: 1024, h: 577, fx: "50%", fy: "6%", zoom: 1.55 },
   "/projects/ztionix-os/cover.png": { w: 1280, h: 720, fx: "50%", fy: "40%" },
   "/projects/omnitab/screenshot-1.png": { w: 1024, h: 577, fx: "50%", fy: "50%", zoom: 3.15 },
-  "/projects/ztionix/screenshot-1.png": { w: 1024, h: 577, fx: "50%", fy: "22%", zoom: 1.5 },
-  "/projects/ztionix/screenshot-2.png": { w: 1024, h: 577, fx: "50%", fy: "20%", zoom: 1.4 },
-  "/projects/zlib/screenshot-1.png": { w: 1024, h: 577, fx: "50%", fy: "42%", zoom: 1.9 },
-  "/projects/zlib/screenshot-2.png": { w: 1024, h: 577, fx: "50%", fy: "40%", zoom: 1.7 },
-  "/projects/zlib/screenshot-3.png": { w: 1024, h: 577, fx: "50%", fy: "30%", zoom: 1.5 },
+  "/projects/ztionix/home.webp": { w: 1600, h: 1400 },
+  "/projects/ztionix/translator.webp": { w: 1600, h: 1400 },
+  "/projects/zlib/home.webp": { w: 1600, h: 1400 },
+  "/projects/zlib/link.webp": { w: 1064, h: 732 },
   "/projects/noteai/screenshot-1.png": { w: 830, h: 1024, fx: "50%", fy: "0%", zoom: 1.1 },
-  "/projects/packetspy/screenshot-1.png": { w: 350, h: 274, fx: "0%", fy: "0%" },
-  "/projects/packetspy/screenshot-2.png": { w: 350, h: 277, fx: "0%", fy: "0%" },
+  "/projects/packetspy/live.webp": { w: 1920, h: 1080 },
+  "/projects/packetspy/types.webp": { w: 1920, h: 1080 },
+  "/projects/packetspy/light.webp": { w: 1920, h: 1080 },
+  "/projects/packetspy/phone.webp": { w: 1920, h: 1080 },
 };
 
 export function meta(src: string): ImageMeta {
@@ -62,6 +71,7 @@ const KIND: Record<string, string> = {
   zlib: "Web app",
   noteai: "Web app",
   packetspy: "Minecraft mod",
+  chalkline: "Minecraft mod",
   catzycraft: "Minecraft modpack",
 };
 
@@ -88,8 +98,7 @@ export function gallery(p: Project): Shot[] {
 
 const THUMB: Record<string, string> = {
   aurawatch: "/projects/aurawatch/screenshot-2.png",
-  snipclip: "/projects/snipclip/screenshot-3.png",
-  ztionix: "/projects/ztionix/screenshot-1.png",
+  ztionix: "/projects/ztionix/home.webp",
 };
 
 /** The image used for small previews: the most telling screenshot, not always the first. */
@@ -97,6 +106,37 @@ export function thumbOf(p: Project): Shot | null {
   const shots = gallery(p);
   const preferred = THUMB[p.slug];
   return shots.find((s) => s.src === preferred) ?? shots[0] ?? null;
+}
+
+/** Close crops for the home page, because a whole app window is unreadable at that size. */
+const CARD: Record<string, string> = {
+  packetspy: "/projects/packetspy/card.webp",
+  snipclip: "/projects/snipclip/card.webp",
+  aurawatch: "/projects/aurawatch/card.webp",
+  chalkline: "/projects/chalkline-card.webp",
+};
+
+export function cardOf(p: Project): string | null {
+  return CARD[p.slug] ?? thumbOf(p)?.src ?? null;
+}
+
+// The soft colour behind each project's pictures, so dark screenshots stand out on black.
+const MAT: Record<string, [string, string]> = {
+  portsentinel: ["#8593a6", "#354159"],
+  snipclip: ["#d9b795", "#8b604b"],
+  "ztionix-os": ["#799a9d", "#37545a"],
+  aurawatch: ["#92849d", "#45384c"],
+  chalkline: ["#8fa38c", "#40543f"],
+  omnitab: ["#8b9cb0", "#3c4a5e"],
+  ztionix: ["#a3a0a0", "#4d4a4c"],
+  zlib: ["#7f9aa8", "#34505f"],
+  noteai: ["#b3a489", "#62553f"],
+  packetspy: ["#a58c92", "#573d45"],
+};
+
+export function matOf(p: Project): CSSProperties {
+  const [a, b] = MAT[p.slug] ?? ["#8f8f8f", "#444"];
+  return { background: `linear-gradient(145deg, ${a}, ${b})` };
 }
 
 export function neighbors(slug: string): { prev: Project; next: Project } {
@@ -122,6 +162,7 @@ export function otherLinks(p: Project): ProjectLink[] {
 /** Short label for a primary action ("Download", "Live demo", ...). */
 export function shortLabel(l: ProjectLink): string {
   const s = l.label.toLowerCase();
+  if (s === "download on github") return "Download";
   if (s.startsWith("download on")) return "Get it on Modrinth";
   if (s.startsWith("download")) return "Download for Windows";
   if (s.includes("live demo")) return "Live demo";
@@ -132,9 +173,9 @@ export function shortLabel(l: ProjectLink): string {
   return l.label;
 }
 
-/** CatzyCraft's tags describe the pack, not a tech stack. */
+/** These tags describe the mod or pack, not a tech stack. */
 export function tagsLabel(p: Project): string {
-  return p.slug === "catzycraft" ? "Tags" : "Built with";
+  return ["catzycraft", "chalkline"].includes(p.slug) ? "Tags" : "Built with";
 }
 
 export const DISCORD_HREF = "https://discord.gg/cY6Xfc6csX";
@@ -158,14 +199,16 @@ export interface BioLink {
   group: "socials" | "work";
 }
 
-// The nine destinations from the old bio page.
 export const BIO_LINKS: BioLink[] = [
   { label: "Instagram", handle: "@ander507_", href: "https://www.instagram.com/ander507_/", group: "socials" },
   { label: "GitHub", handle: "Ander507", href: "https://github.com/Ander507", group: "socials" },
   { label: "Twitch", handle: "Ander507", href: "https://twitch.tv/Ander507", group: "socials" },
   { label: "Discord", handle: "Server invite", href: DISCORD_HREF, group: "socials" },
   { label: "Ko-fi", handle: "ander507", href: "https://ko-fi.com/ander507", group: "socials" },
-  { label: "Ander507.dev", handle: "Portfolio", href: "/", group: "work" },
+  { label: "SnipClip", handle: "Clipboard history for Windows", href: "/projects/snipclip", group: "work" },
+  { label: "PacketSpy", handle: "Minecraft packet viewer", href: "/projects/packetspy", group: "work" },
+  { label: "Chalkline", handle: "Minecraft planning mod", href: "/projects/chalkline", group: "work" },
+  { label: "AuraWatch", handle: "Film, show and music picks", href: "/projects/aurawatch", group: "work" },
   { label: "zlib.lol", handle: "File & link sharing", href: "https://www.zlib.lol/", group: "work" },
   { label: "CatzyCraft", handle: "Minecraft modpack", href: "https://modrinth.com/modpack/catzycraft", group: "work" },
   { label: "itch.io", handle: "ander507.itch.io", href: "https://ander507.itch.io/", group: "work" },
