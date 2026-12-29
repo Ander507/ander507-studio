@@ -260,8 +260,8 @@ export const PROJECTS: Project[] = [
     status: "Released",
     description: "Inspect Minecraft network packets in your browser.",
     longDescription:
-      "PacketSpy shows every network packet Minecraft sends and receives, live in your browser. Press F12 in the game to open it. You can search, filter by direction or type, and open a packet to see its fields as JSON. I made it for people who write mods or run servers and want to see why something goes wrong. It runs only in your client, and works in singleplayer and on servers.",
-    worksWith: "Minecraft 1.21 to 1.21.11 and 26.1 to 26.3, on Fabric",
+      "PacketSpy shows every network packet Minecraft sends and receives, live in your browser. Press F12 in the game to open it. You can search, filter by direction, type or player, and open a packet to see its fields as JSON. The Items tab follows items with a hidden ID and warns about possible duplicates. I made it for people who write mods or run servers and want to see why something goes wrong. It runs only in your client, and works in singleplayer and on servers.",
+    worksWith: "Minecraft 1.21 to 1.21.11 and 26.1 to 26.4.1, on Fabric and most of these on NeoForge",
     price: "Free",
     license: "MIT, open source",
     notes: [
@@ -272,18 +272,21 @@ export const PROJECTS: Project[] = [
     ],
     tags: ["Minecraft Mod", "Java", "WebSockets"],
     className: "packetspy",
-    coverImage: "/projects/packetspy/live.webp",
+    coverImage: "/docs/packetspy/player.webp",
     screenshots: [
-      { src: "/projects/packetspy/live.webp", alt: "PacketSpy showing live packets, with one opened as JSON" },
-      { src: "/projects/packetspy/types.webp", alt: "Packets grouped by type, most common first" },
-      { src: "/projects/packetspy/light.webp", alt: "Player packets in the light theme" },
+      { src: "/docs/packetspy/player.webp", alt: "PacketSpy showing only the packets about one player" },
+      { src: "/docs/packetspy/items.webp", alt: "The Items tab with a possible duplicate and the history of the item" },
+      { src: "/docs/packetspy/search.webp", alt: "Searching for elytra inside the packets" },
+      { src: "/docs/packetspy/test.webp", alt: "What was gained and lost during a test recording" },
+      { src: "/docs/packetspy/tooltip.webp", alt: "An item tooltip in Minecraft with its hidden ID" },
       { src: "/projects/packetspy/phone.webp", alt: "PacketSpy on a phone" },
     ],
     features: [
       "Live list of packets in and out",
-      "Search, and filters for direction and category",
+      "Search names or inside the packets, and filter by direction, category and player",
+      "Items tab with item history, possible duplicate warnings and test recordings",
       "Packet fields as JSON, with nested data if you turn on Deep inspection",
-      "Mute the noisy packets, export the rest",
+      "Mute the noisy packets, save the rest and open them again later",
     ],
     year: "2025",
     links: [

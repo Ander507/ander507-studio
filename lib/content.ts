@@ -22,7 +22,7 @@ export interface Shot {
 
 // Real pixel sizes (several files are JPEGs with a .png name). Add new screenshots here.
 export const IMG: Record<string, ImageMeta> = {
-  "/projects/packetspy/card.webp": { w: 1200, h: 721 },
+  "/projects/packetspy/items-card.webp": { w: 1200, h: 721 },
   "/projects/snipclip/card.webp": { w: 1200, h: 721 },
   "/projects/aurawatch/card.webp": { w: 1200, h: 721 },
   "/projects/chalkline-card.webp": { w: 1200, h: 721 },
@@ -45,9 +45,11 @@ export const IMG: Record<string, ImageMeta> = {
   "/projects/zlib/home.webp": { w: 1600, h: 1400 },
   "/projects/zlib/link.webp": { w: 1064, h: 732 },
   "/projects/noteai/screenshot-1.png": { w: 830, h: 1024, fx: "50%", fy: "0%", zoom: 1.1 },
-  "/projects/packetspy/live.webp": { w: 1920, h: 1080 },
-  "/projects/packetspy/types.webp": { w: 1920, h: 1080 },
-  "/projects/packetspy/light.webp": { w: 1920, h: 1080 },
+  "/docs/packetspy/player.webp": { w: 1920, h: 1080 },
+  "/docs/packetspy/items.webp": { w: 1920, h: 1080 },
+  "/docs/packetspy/search.webp": { w: 1920, h: 1080 },
+  "/docs/packetspy/test.webp": { w: 1920, h: 1080 },
+  "/docs/packetspy/tooltip.webp": { w: 1280, h: 720 },
   "/projects/packetspy/phone.webp": { w: 1920, h: 1080 },
 };
 
@@ -110,7 +112,7 @@ export function thumbOf(p: Project): Shot | null {
 
 /** Close crops for the home page, because a whole app window is unreadable at that size. */
 const CARD: Record<string, string> = {
-  packetspy: "/projects/packetspy/card.webp",
+  packetspy: "/projects/packetspy/items-card.webp",
   snipclip: "/projects/snipclip/card.webp",
   aurawatch: "/projects/aurawatch/card.webp",
   chalkline: "/projects/chalkline-card.webp",
