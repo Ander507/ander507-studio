@@ -33,7 +33,7 @@ For Cursor, the panel gives you a JSON block for its MCP config.
 | `search_packets` | Packets matching text or a regular expression, a name or a direction |
 | `get_packet` | One packet in full. Byte arrays as hex on request. |
 | `find_problems` | Disconnect and kick reasons, values PacketSpy could not read, skipped packets |
-| `item_uuids` | UUIDs in item custom data. A UUID in two inventory slots at once is flagged as a possible duplicated item. |
+| `item_uuids` | UUIDs in item custom data. A UUID in two inventory slots at once is flagged as a possible duplicate. It uses the same tracking as the [Items tab](../using/items.md). |
 
 ## What it keeps
 

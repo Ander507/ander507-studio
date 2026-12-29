@@ -1,23 +1,45 @@
 ---
 title: Using the web page
-description: The packet list, search, filters, sorting, details and export.
+description: The packet list, search, filters, marks, sorting and details.
 icon: monitor
 order: 1
 ---
 
-The page has a top bar, a traffic graph, category filters, the packet list and a footer with the packet count. It works on phones too.
+The page has a **Packets** tab and an [**Items** tab](items.md). The Packets tab has a top bar, a traffic graph, category filters, the packet list and a footer with the packet count. It works on phones too.
 
 ## Top bar
 
 | Control | What it does |
 | --- | --- |
 | Status | Shows Live, Paused or Reconnecting. The page reconnects by itself. |
-| Search | Matches the packet name or class. The `.*` button turns on regular expressions. |
+| Search | Matches the packet name or class. **Inside packets** also searches the data. The `.*` button turns on regular expressions. |
 | In / Out | Show or hide packets from the server (In) and packets you send (Out). |
+| Mark | Adds a line to the list, to find this moment again. |
 | Pause | Stops adding packets. Packets that arrive while paused are not added later. |
 | Clear | Empties the list. |
-| Export | Saves the packets to a text file. |
+| Save / Open | Saves the packets to a file, or opens a [capture file](captures.md). |
 | Settings | Opens the [settings](settings.md). |
+
+## Search inside packets
+
+Turn on **Inside packets** next to the search box to find any item, player name, chat text or number in the packet data. The packet name and class are still searched too.
+
+![Searching for elytra, with 6 of 1,592 packets found](search.webp)
+
+## Filter by player
+
+Every packet shows who it is about. The **Player** menu shows only packets about you (**Me**) or about one other player.
+
+![The list with only packets about the player TestAlex](player.webp)
+
+> [!NOTE]
+> What other players send goes to the server, never to your game. You see what the server tells you about them: moving, gear, effects, chat, joining and leaving. Players far away show very little.
+
+## Marks
+
+Press [[F9]] in game, or **Mark** on the page, to add a line such as "Mark 3" to the list. It also works with a chest or shop open, but not while you type in a text box. Click the line to give it a name.
+
+Marks are saved in [capture files](captures.md). You can change the key in Minecraft's controls settings.
 
 ## Traffic graph
 
@@ -48,10 +70,6 @@ Click a packet to see all its fields as JSON.
 - **Show bytes** and **Hex view** appear for byte data such as map pixels and chunk data.
 
 The page keeps up to 5,000 packets. Older ones are removed.
-
-## Export
-
-Export writes the packets that match your filters, in the order shown, with their full JSON. In the type views it includes every packet of every type. The file is named `packetspy-<number>.txt`.
 
 ## Keyboard
 

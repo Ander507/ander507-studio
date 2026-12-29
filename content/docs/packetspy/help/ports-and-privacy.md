@@ -31,7 +31,7 @@ The captured packets stay on your computer. The web page is served by the mod it
 Packet data leaves your PC in these cases:
 
 - You use the [MCP server](../ai-tools/mcp-server.md). The AI tool sends what it reads to its provider.
-- You share an export or a screenshot.
+- You share a saved file or a screenshot.
 - You turn on LAN access. Data then crosses your local network without encryption.
 
-PacketSpy does not write packets to disk. An export is a file only when you make one.
+PacketSpy does not write packets to disk. A file is made only when you [save one](../using/captures.md). Chat and commands are left out of it unless you choose otherwise, but it can still show coordinates, player names and what is in your inventory.

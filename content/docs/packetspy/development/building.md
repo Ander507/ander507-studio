@@ -43,7 +43,8 @@ gradlew runClient
 | --- | --- |
 | `src/client/java` | The mod: capture, servers, serializer, MCP |
 | `src/client/resources/web/index.html` | The whole web page |
-| `src/compat` | Code that differs between Minecraft versions |
+| `src/fabric` | The parts only Fabric uses. `compat` holds the code that differs between Minecraft versions. |
+| `neoforge` | The same for NeoForge, with its own Gradle build |
 | `versions.json` | Supported versions and targets |
 
 The [README](https://github.com/Ander507/PacketSpy#readme) covers the internals, the WebSocket protocol and how to add a Minecraft version.

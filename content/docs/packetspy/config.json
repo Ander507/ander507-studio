@@ -1,7 +1,7 @@
 {
   "name": "PacketSpy",
   "tagline": "Every packet your Minecraft client sends and receives, live in a web page.",
-  "description": "A client-side Fabric mod that shows the game's network packets in your browser, in singleplayer and on servers.",
+  "description": "A client-side mod for Fabric and NeoForge that shows the game's network packets in your browser, in singleplayer and on servers.",
   "repo": "https://github.com/Ander507/PacketSpy",
   "download": {
     "label": "Get it on Modrinth",
@@ -9,7 +9,7 @@
   },
   "order": 2,
   "versions": [
-    "2.5"
+    "2.6"
   ],
   "sections": [
     {
@@ -36,7 +36,7 @@
   "start": [
     "getting-started/installation",
     "using/web-page",
-    "using/settings",
+    "using/items",
     "help/troubleshooting"
   ]
 }
