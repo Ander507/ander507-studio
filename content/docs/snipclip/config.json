@@ -1,0 +1,48 @@
+{
+  "name": "SnipClip",
+  "tagline": "Find what you copied. Capture what you see.",
+  "description": "A Windows tray app for clipboard history, screenshots and screen recording.",
+  "repo": "https://github.com/Ander507/SnipClip",
+  "download": {
+    "label": "Download for Windows",
+    "href": "https://github.com/Ander507/SnipClip/releases/latest"
+  },
+  "order": 3,
+  "versions": [
+    "2.0.0"
+  ],
+  "sections": [
+    {
+      "id": "getting-started",
+      "title": "Getting started"
+    },
+    {
+      "id": "using",
+      "title": "Using SnipClip"
+    },
+    {
+      "id": "settings",
+      "title": "Settings"
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy and backup"
+    },
+    {
+      "id": "help",
+      "title": "Help"
+    }
+  ],
+  "start": [
+    "getting-started/installation",
+    "using/popup",
+    "using/screenshots",
+    "settings/shortcuts"
+  ],
+  "image": {
+    "src": "/docs/snipclip/wall.webp",
+    "alt": "The SnipClip library in Wall view, with copied text, links, code and pictures as tiles",
+    "width": 1600,
+    "height": 1003
+  }
+}

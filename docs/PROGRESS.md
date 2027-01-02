@@ -115,3 +115,9 @@ Live on ander507.dev since 2026-12-25. `/docs`, `/docs/<project>`, `/docs/<proje
 ## Vercel Analytics on every page (branch `analytics-all-pages`, 2026-12-28)
 - The script moved from the contact page to `app/layout.tsx`, so docs, projects, bio and the 404 are counted too. `public/noteai/index.html` is static and loads it itself; any new static page in `public/` must do the same.
 - Checked on a production build with `VERCEL=1`: every sitemap URL, `/noteai` and the 404 carry the script. Not deployed yet.
+
+## SnipClip 2.0 (branch `snipclip-v2`, 2027-01-01)
+- New pictures and logo on the home and project pages, 17 docs pages in `content/docs/snipclip/`, docs listed in `llms.txt`, and the docs project switcher made to fit three names.
+- Facts were checked against the SnipClip source at tag `v2.0.0`, not only its README. Pictures come from its `docs/screenshots` (made-up clips); use only Graphite or OLED Black.
+- When Microsoft stops flagging `setup.exe`, update `getting-started/installation.md`, `help/troubleshooting.md` and the "How to install it" note in `lib/projects.ts`.
+- In a pull request. Merging it publishes the site, so that needs the user's OK.
