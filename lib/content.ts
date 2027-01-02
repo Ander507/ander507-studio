@@ -23,7 +23,7 @@ export interface Shot {
 // Real pixel sizes (several files are JPEGs with a .png name). Add new screenshots here.
 export const IMG: Record<string, ImageMeta> = {
   "/projects/packetspy/items-card.webp": { w: 1200, h: 721 },
-  "/projects/snipclip/card.webp": { w: 1200, h: 721 },
+  "/projects/snipclip/wall-card.webp": { w: 1200, h: 721 },
   "/projects/aurawatch/card.webp": { w: 1200, h: 721 },
   "/projects/chalkline-card.webp": { w: 1200, h: 721 },
   "/docs/chalkline/example.webp": { w: 1920, h: 1080 },
@@ -32,10 +32,12 @@ export const IMG: Record<string, ImageMeta> = {
   "/projects/portsentinel/screenshot-1.png": { w: 1022, h: 658, fx: "0%", fy: "0%" },
   "/projects/portsentinel/screenshot-2.png": { w: 267, h: 116 },
   "/projects/portsentinel/screenshot-3.png": { w: 361, h: 140 },
-  "/projects/snipclip/screenshot-1.png": { w: 1024, h: 547, fx: "0%", fy: "0%", zoom: 1.25 },
-  "/projects/snipclip/screenshot-2.png": { w: 735, h: 395 },
-  "/projects/snipclip/screenshot-3.png": { w: 1024, h: 545, fx: "0%", fy: "0%", zoom: 1.12 },
-  "/projects/snipclip/icon.png": { w: 512, h: 512 },
+  "/docs/snipclip/wall.webp": { w: 1600, h: 1003 },
+  "/docs/snipclip/search.webp": { w: 1600, h: 1003 },
+  "/docs/snipclip/popup.webp": { w: 762, h: 1122 },
+  "/docs/snipclip/appearance.webp": { w: 1600, h: 1003 },
+  "/docs/snipclip/popup-oled.webp": { w: 762, h: 1122 },
+  "/projects/snipclip/logo.png": { w: 512, h: 512 },
   "/projects/aurawatch/screenshot-1.png": { w: 1024, h: 577, fx: "8%", fy: "12%", zoom: 1.7 },
   "/projects/aurawatch/screenshot-2.png": { w: 1024, h: 577, fx: "50%", fy: "6%", zoom: 1.55 },
   "/projects/ztionix-os/cover.png": { w: 1280, h: 720, fx: "50%", fy: "40%" },
@@ -86,7 +88,7 @@ export function contextOf(p: Project): string | null {
   return p.category === "stardance" ? "Hack Club Stardance" : null;
 }
 
-const ICON: Record<string, string> = { snipclip: "/projects/snipclip/icon.png" };
+const ICON: Record<string, string> = { snipclip: "/projects/snipclip/logo.png" };
 
 export function iconOf(p: Project): string | null {
   return ICON[p.slug] ?? null;
@@ -113,7 +115,7 @@ export function thumbOf(p: Project): Shot | null {
 /** Close crops for the home page, because a whole app window is unreadable at that size. */
 const CARD: Record<string, string> = {
   packetspy: "/projects/packetspy/items-card.webp",
-  snipclip: "/projects/snipclip/card.webp",
+  snipclip: "/projects/snipclip/wall-card.webp",
   aurawatch: "/projects/aurawatch/card.webp",
   chalkline: "/projects/chalkline-card.webp",
 };

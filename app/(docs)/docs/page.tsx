@@ -6,7 +6,7 @@ import { breadcrumbLd, docsMetadata } from "@/lib/docs-meta";
 
 export const metadata = docsMetadata(
   "Documentation",
-  "Installation, usage and reference for Ander507's Minecraft mods Chalkline and PacketSpy.",
+  "Installation, usage and reference for Ander507's projects: the Minecraft mods Chalkline and PacketSpy, and SnipClip for Windows.",
   "/docs",
   "website",
 );
@@ -17,7 +17,7 @@ export default async function DocsIndex() {
     <main id="main" className="doc-index">
       <JsonLd data={breadcrumbLd([{ name: "Docs", url: "/docs" }])} />
       <h1>Documentation</h1>
-      <p className="doc-lede">Install my Minecraft mods, learn what they do and look up every setting.</p>
+      <p className="doc-lede">Install my Minecraft mods and my Windows app, learn what they do and look up the settings.</p>
       <SearchButton />
       <div className="doc-projects">
         {projects.map((p) => (
